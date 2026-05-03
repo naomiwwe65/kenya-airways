@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Search — Kenya Airways Duty-Free</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Roboto+Flex:opsz,wght@8..144,300;8..144,400;8..144,500;8..144,600;8..144,700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/styles.css"/>
+<style>
+  .search-hero { padding: var(--s-9) 0 var(--s-7); border-bottom: 1px solid var(--border); }
+  .search-hero h1 { font-size: clamp(48px, 6vw, 80px); line-height: 1; }
+  .search-hero h1 em { color: var(--kq-red); font-style: italic; font-weight: 300; }
+  .search-input-wrap {
+    margin-top: var(--s-6);
+    position: relative;
+    max-width: 720px;
+  }
+  .search-input-wrap input {
+    width: 100%;
+    background: var(--bg-elev);
+    border: none;
+    border-bottom: 2px solid var(--ink);
+    font-size: var(--fs-2xl);
+    font-family: var(--font-serif);
+    padding: var(--s-3) 48px var(--s-3) 0;
+    outline: none;
+  }
+  .search-input-wrap .ic { position: absolute; right: 0; top: 50%; transform: translateY(-50%); color: var(--text-mut); }
+  .suggest {
+    margin-top: var(--s-5); display: flex; gap: var(--s-2); flex-wrap: wrap;
+  }
+  .suggest .lbl { font-size: var(--fs-xs); letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-mut); padding: var(--s-2) var(--s-3); }
+  .suggest button {
+    padding: var(--s-2) var(--s-4); background: transparent;
+    border: 1px solid var(--border); border-radius: 999px;
+    font-size: var(--fs-xs); letter-spacing: 0.1em; text-transform: uppercase;
+    cursor: pointer;
+  }
+  .suggest button:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .results { padding: var(--s-7) 0 var(--s-9); }
+  .result-meta { font-size: var(--fs-xs); letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-mut); margin-bottom: var(--s-5); }
+  .empty { text-align: center; padding: var(--s-9) 0; }
+  .empty h3 { font-size: var(--fs-3xl); }
+  .empty p { color: var(--text-mut); margin-top: var(--s-3); }
+</style>
+</head>
+<body>
+<div id="kq-header"></div>
+
+<section class="search-hero">
+  <div class="container">
+    <span class="eyebrow">Search the catalogue</span>
+    <h1 class="mt-4">What are you <em>looking for</em>?</h1>
+    <div class="search-input-wrap">
+      <input id="search-input" type="search" placeholder="Try 'sauvage', 'sony', 'iphone'…" autofocus/>
+      <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+    </div>
+    <div class="suggest" id="suggest">
+      <span class="lbl">Popular</span>
+      <button data-q="dior">Dior</button>
+      <button data-q="chanel">Chanel</button>
+      <button data-q="iphone">iPhone</button>
+      <button data-q="sony">Sony</button>
+      <button data-q="aventus">Aventus</button>
+      <button data-q="airpods">AirPods</button>
+    </div>
+  </div>
+</section>
+
+<section class="results">
+  <div class="container">
+    <div class="result-meta" id="result-meta">All <span id="rc">0</span> items</div>
+    <div class="product-grid" id="grid"></div>
+    <div class="empty" id="empty" style="display:none;">
+      <h3>No results for "<span id="empty-q"></span>"</h3>
+      <p>Try a brand name, product line, or note. Or <a href="perfumes.html" style="border-bottom:1px solid currentColor;">browse perfumes</a> · <a href="electronics.html" style="border-bottom:1px solid currentColor;">electronics</a>.</p>
+    </div>
+  </div>
+</section>
+
+<div id="kq-footer"></div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+  kqMount();
+  const input = document.getElementById("search-input");
+  const grid = document.getElementById("grid");
+  const empty = document.getElementById("empty");
+  const rc = document.getElementById("rc");
+  const meta = document.getElementById("result-meta");
+
+  function search(q) {
+    q = (q || "").trim().toLowerCase();
+    let list = KQ_PRODUCTS;
+    if (q) {
+      list = KQ_PRODUCTS.filter(p =>
+        p.brand.toLowerCase().includes(q) ||
+        p.name.toLowerCase().includes(q) ||
+        p.category.toLowerCase().includes(q) ||
+        (p.notes || []).some(n => n.toLowerCase().includes(q))
+      );
+    }
+    grid.innerHTML = list.map(productCardHtml).join("");
+    empty.style.display = list.length ? "none" : "block";
+    grid.style.display  = list.length ? "grid"  : "none";
+    rc.textContent = list.length;
+    meta.firstChild.textContent = q ? `Results for "${q}" — ` : "All ";
+    document.getElementById("empty-q").textContent = q;
+    applyCurrency();
+  }
+
+  input.addEventListener("input", e => search(e.target.value));
+  document.getElementById("suggest").addEventListener("click", e => {
+    const b = e.target.closest("button[data-q]");
+    if (!b) return;
+    input.value = b.dataset.q;
+    search(b.dataset.q);
+    input.focus();
+  });
+
+  // initial
+  const initialQ = new URLSearchParams(location.search).get("q") || "";
+  if (initialQ) input.value = initialQ;
+  search(initialQ);
+</script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Duty-Free explained — Kenya Airways</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Roboto+Flex:opsz,wght@8..144,300;8..144,400;8..144,500;8..144,600;8..144,700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/styles.css"/>
+<style>
+  .ab-hero {
+    padding: var(--s-10) 0 var(--s-8);
+    background: var(--ink); color: #fff;
+    position: relative; overflow: hidden;
+  }
+  .ab-hero img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.4;
+  }
+  .ab-hero .container { position: relative; }
+  .ab-hero .eyebrow { color: var(--gold-soft); }
+  .ab-hero h1 { font-size: clamp(56px, 9vw, 144px); line-height: 0.9; color: #fff; max-width: 14ch; margin-top: var(--s-5); }
+  .ab-hero h1 em { font-style: italic; color: var(--kq-red); font-weight: 300; }
+  .ab-hero .lead { color: rgba(255,255,255,0.8); max-width: 56ch; font-size: var(--fs-lg); margin-top: var(--s-6); line-height: 1.6; }
+
+  .promise { padding: var(--s-9) 0; }
+  .promise-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: var(--s-8); align-items: start; }
+  @media (max-width: 880px) { .promise-grid { grid-template-columns: 1fr; } }
+  .promise h2 { font-size: clamp(36px, 4vw, 56px); }
+  .promise h2 em { color: var(--kq-red); font-style: italic; font-weight: 300; }
+  .promise .body p { color: var(--text-mut); line-height: 1.8; margin-bottom: var(--s-4); font-size: var(--fs-md); }
+
+  .nums { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s-5) var(--s-6); margin-top: var(--s-5); }
+  .nums .k { font-family: var(--font-serif); font-style: italic; color: var(--kq-red); font-size: 80px; line-height: 1; }
+  .nums .v { color: var(--text-mut); font-size: var(--fs-sm); margin-top: var(--s-2); }
+
+  .allow {
+    padding: var(--s-9) 0; background: var(--bg-elev);
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  }
+  .allow h2 { font-size: var(--fs-4xl); margin-bottom: var(--s-5); }
+  .allow h2 em { color: var(--kq-red); font-style: italic; font-weight: 300; }
+  .allow-table { width: 100%; border-collapse: collapse; margin-top: var(--s-5); }
+  .allow-table th, .allow-table td { text-align: left; padding: var(--s-4) 0; border-bottom: 1px solid var(--border); font-size: var(--fs-sm); }
+  .allow-table th { font-family: var(--font-sans); font-size: var(--fs-xs); letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-mut); font-weight: 500; }
+  .allow-table td.cat { font-family: var(--font-serif); font-size: var(--fs-lg); }
+
+  .pickup { padding: var(--s-9) 0; }
+  .pickup-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-7); margin-top: var(--s-7); }
+  @media (max-width: 880px) { .pickup-grid { grid-template-columns: 1fr; } }
+  .pickup-card .num { font-family: var(--font-serif); font-style: italic; color: var(--kq-red); font-size: 64px; line-height: 1; }
+  .pickup-card h3 { font-family: var(--font-serif); font-size: var(--fs-2xl); margin-top: var(--s-3); }
+  .pickup-card p { color: var(--text-mut); margin-top: var(--s-3); line-height: 1.7; }
+
+  .faq { padding: var(--s-9) 0; border-top: 1px solid var(--border); background: var(--bg-elev); }
+  .faq h2 { font-size: var(--fs-4xl); margin-bottom: var(--s-6); }
+  .faq h2 em { color: var(--kq-red); font-style: italic; font-weight: 300; }
+  .faq details { border-bottom: 1px solid var(--border); }
+  .faq summary { list-style: none; cursor: pointer; padding: var(--s-5) 0; display: flex; justify-content: space-between; align-items: center; font-family: var(--font-serif); font-size: var(--fs-xl); }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; color: var(--text-mut); font-size: 24px; }
+  .faq details[open] summary::after { content: "−"; }
+  .faq .ac-body { padding: 0 0 var(--s-5); color: var(--text-mut); line-height: 1.8; max-width: 70ch; }
+
+  .contact { padding: var(--s-9) 0; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-7); }
+  @media (max-width: 760px) { .contact-grid { grid-template-columns: 1fr; } }
+  .contact-card { padding: var(--s-6); border: 1px solid var(--border); }
+  .contact-card .eyebrow { color: var(--kq-red); }
+  .contact-card h3 { font-size: var(--fs-2xl); margin: var(--s-3) 0 var(--s-3); }
+  .contact-card .v { font-family: var(--font-mono); font-size: var(--fs-md); color: var(--text-mut); }
+</style>
+</head>
+<body>
+<div id="kq-header"></div>
+
+<section class="ab-hero">
+  <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1600&auto=format&fit=crop" alt=""/>
+  <div class="container">
+    <span class="eyebrow">Tax-free for travelers</span>
+    <h1>Duty-free, <em>quietly</em><br/>engineered.</h1>
+    <p class="lead">When you shop with Kenya Airways Duty-Free, you pay no Kenyan VAT and no import duty — provided you collect in-flight or in our airside pickup zone at JKIA. We do the paperwork. You keep the saving.</p>
+  </div>
+</section>
+
+<section class="promise">
+  <div class="container">
+    <div class="promise-grid">
+      <div>
+        <span class="eyebrow">The promise</span>
+        <h2 class="mt-4">Three taxes,<br/>zero <em>complications</em>.</h2>
+      </div>
+      <div class="body">
+        <p>Every fragrance and every device on this site is sold tax-free, in good faith and in full compliance with Kenyan customs law and IATA regulations for international travelers.</p>
+        <p>The 16% VAT, the 25% import duty on electronics, and the 35% excise on perfume — none of them apply when you collect at our airside counter or in your seat at 37,000 ft. The price you see is the price you pay.</p>
+        <div class="nums">
+          <div><div class="k">0%</div><div class="v">VAT applied at checkout</div></div>
+          <div><div class="k">0%</div><div class="v">Import duty on goods</div></div>
+          <div><div class="k">USD 500</div><div class="v">Allowance per arriving traveler</div></div>
+          <div><div class="k">11 min</div><div class="v">Average pickup at JKIA</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="allow" id="allowances">
+  <div class="container">
+    <span class="eyebrow">Travel allowances</span>
+    <h2 class="mt-4">What you can <em>carry</em>.</h2>
+    <p style="color: var(--text-mut); max-width: 56ch; margin-bottom: var(--s-5);">Kenya Customs and most international destinations allow each adult traveler the following duty-free quantities. Quantities above these limits may be declared on arrival.</p>
+    <table class="allow-table">
+      <thead>
+        <tr><th>Category</th><th>Allowance per adult</th><th>Notes</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="cat">Perfume &amp; eau de toilette</td><td>50ml perfume + 250ml eau de toilette</td><td>One bottle each</td></tr>
+        <tr><td class="cat">Spirits (over 22% ABV)</td><td>1L</td><td>Or 2L of fortified wine</td></tr>
+        <tr><td class="cat">Wine &amp; champagne</td><td>2L</td><td>Sealed bottles only</td></tr>
+        <tr><td class="cat">Cigarettes</td><td>200</td><td>Or 50 cigars / 250g tobacco</td></tr>
+        <tr><td class="cat">Electronics &amp; other goods</td><td>Up to USD 500 in declared value</td><td>One personal device exempt</td></tr>
+        <tr><td class="cat">Personal effects</td><td>Unlimited if used &amp; declared</td><td>Cameras, laptops, headphones for personal use</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top: var(--s-5); font-size: var(--fs-xs); color: var(--text-faint); letter-spacing: 0.06em;">Allowances apply to passengers age 18+. Always check destination-country limits before purchase. Kenya Airways is not liable for items confiscated at customs above stated allowances.</p>
+  </div>
+</section>
+
+<section class="pickup" id="pickup">
+  <div class="container">
+    <span class="eyebrow">Collection</span>
+    <h2 style="font-size: var(--fs-4xl); margin-top: var(--s-4);">Three ways to <em style="color: var(--kq-red); font-style: italic; font-weight: 300;">collect</em>.</h2>
+    <div class="pickup-grid">
+      <div class="pickup-card">
+        <span class="num">01</span>
+        <h3>In-flight delivery</h3>
+        <p>Cabin crew delivers your pre-ordered items to your seat after take-off. Pack them straight into your carry-on. Available on all international Kenya Airways flights.</p>
+      </div>
+      <div class="pickup-card">
+        <span class="num">02</span>
+        <h3>JKIA airside pickup</h3>
+        <p>Collect at counter A4 in the duty-free hall after security at Jomo Kenyatta International. Open 04:30–23:30 daily. Average wait time: 4 minutes.</p>
+      </div>
+      <div class="pickup-card">
+        <span class="num">03</span>
+        <h3>Arrival at JKIA</h3>
+        <p>For travelers landing back in Nairobi, your order can be held airside for collection on arrival, up to 48 hours from your scheduled landing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="returns">
+  <div class="container">
+    <span class="eyebrow">Frequently asked</span>
+    <h2 class="mt-4">Questions, <em>answered</em>.</h2>
+
+    <details open>
+      <summary>How is this tax-free?</summary>
+      <div class="ac-body">All goods sold by Kenya Airways Duty-Free are bonded, meaning they are held in a customs-controlled warehouse and never enter the Kenyan economy. When you collect them in-flight or airside at JKIA, you are technically importing them as personal effects within your traveler's allowance — exempt from VAT and import duty.</div>
+    </details>
+    <details>
+      <summary>Do I need a Kenya Airways flight to shop?</summary>
+      <div class="ac-body">Yes. To collect tax-free, you must hold a confirmed boarding pass on a Kenya Airways or SkyTeam-codeshare international flight, and collect within 24 hours of your scheduled departure or arrival.</div>
+    </details>
+    <details>
+      <summary>Can I pre-order before booking my flight?</summary>
+      <div class="ac-body">You can browse and add items to your wishlist, but tax-free checkout requires a flight number. Items remain reserved for 72 hours once added to your bag with a flight reference.</div>
+    </details>
+    <details>
+      <summary>What if my flight is cancelled?</summary>
+      <div class="ac-body">Your order is automatically rebooked to your replacement flight. If you choose not to rebook, contact us within 14 days for a full refund — no questions asked.</div>
+    </details>
+    <details>
+      <summary>Returns and refunds</summary>
+      <div class="ac-body">Unopened products may be returned within 30 days of collection for a full refund. Fragrance and headphones must remain factory-sealed. Opened or used electronics may be eligible for warranty service via the manufacturer.</div>
+    </details>
+    <details>
+      <summary>How do I earn Flying Blue miles?</summary>
+      <div class="ac-body">Add your Flying Blue number at checkout to earn 5 miles per US dollar spent. Miles are credited within 7 days of collection. You can also redeem miles directly against your duty-free order at a rate of 100 miles per USD.</div>
+    </details>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container">
+    <span class="eyebrow">Get in touch</span>
+    <h2 style="font-size: var(--fs-4xl); margin: var(--s-4) 0 var(--s-6);">We're here, on <em style="color: var(--kq-red); font-style: italic; font-weight: 300;">the ground</em>.</h2>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <span class="eyebrow">Duty-free customer service</span>
+        <h3>Call us</h3>
+        <p class="v">+254 20 327 4747</p>
+        <p style="color: var(--text-mut); font-size: var(--fs-sm); margin-top: var(--s-3);">Monday–Sunday, 06:00–23:00 EAT. Average wait: 90 seconds.</p>
+      </div>
+      <div class="contact-card">
+        <span class="eyebrow">Email</span>
+        <h3>Write to us</h3>
+        <p class="v">dutyfree@kenya-airways.com</p>
+        <p style="color: var(--text-mut); font-size: var(--fs-sm); margin-top: var(--s-3);">We reply within 4 hours during business hours, 24 hours otherwise.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="kq-footer"></div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>kqMount("about");</script>
+</body>
+</html>

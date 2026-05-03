@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Perfumes — Kenya Airways Duty-Free</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Roboto+Flex:opsz,wght@8..144,300;8..144,400;8..144,500;8..144,600;8..144,700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/styles.css"/>
+<style>
+  .cat-hero {
+    padding: var(--s-9) 0 var(--s-7) 0;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-elev);
+  }
+  .cat-hero .grid { display:grid; grid-template-columns: 1.2fr 1fr; gap: var(--s-7); align-items: end; }
+  @media (max-width: 880px) { .cat-hero .grid { grid-template-columns: 1fr; } }
+  .cat-hero h1 { font-size: clamp(56px, 7vw, 112px); line-height: 0.95; letter-spacing: -0.02em; }
+  .cat-hero h1 em { color: var(--kq-red); font-style: italic; font-weight: 300; }
+  .cat-hero .lead { color: var(--text-mut); font-size: var(--fs-lg); max-width: 50ch; line-height: 1.6; }
+  .cat-hero .meta-strip {
+    display: flex; gap: var(--s-7); margin-top: var(--s-6);
+    padding-top: var(--s-5); border-top: 1px solid var(--border);
+    font-size: var(--fs-sm); color: var(--text-mut);
+  }
+  .cat-hero .meta-strip span b { color: var(--text); display:block; font-family: var(--font-serif); font-size: var(--fs-2xl); margin-bottom: 2px; }
+
+  /* listing layout */
+  .listing { padding: var(--s-7) 0; }
+  .listing-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: var(--s-5); margin-bottom: var(--s-6); flex-wrap: wrap;
+  }
+  .filter-bar {
+    display: flex; gap: var(--s-2); flex-wrap: wrap;
+  }
+  .filter-chip {
+    padding: var(--s-2) var(--s-4);
+    border: 1px solid var(--border);
+    font-size: var(--fs-xs); letter-spacing: 0.14em; text-transform: uppercase;
+    background: transparent;
+    cursor: pointer; transition: all var(--dur-fast);
+    border-radius: 999px;
+  }
+  .filter-chip:hover { border-color: var(--text); }
+  .filter-chip.active { background: var(--ink); color: var(--kq-white); border-color: var(--ink); }
+  .listing-head .right { display:flex; gap: var(--s-3); align-items: center; }
+  .sort-select {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    padding: var(--s-2) var(--s-4);
+    font-size: var(--fs-xs);
+    letter-spacing: 0.14em; text-transform: uppercase;
+    border-radius: 999px;
+    min-height: 36px;
+  }
+  .result-count { font-size: var(--fs-xs); letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-mut); }
+
+  .empty {
+    text-align: center; padding: var(--s-9) 0; color: var(--text-mut);
+  }
+  .empty h3 { font-size: var(--fs-2xl); margin-bottom: var(--s-3); color: var(--text); }
+</style>
+</head>
+<body>
+<div id="kq-header"></div>
+
+<section class="cat-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span id="bc">Perfumes</span></div>
+    <div class="grid">
+      <div>
+        <span class="eyebrow" id="vol">Volume I · Fragrance</span>
+        <h1 class="mt-4" id="cat-title">The <em>scent</em><br/>of distance.</h1>
+      </div>
+      <div>
+        <p class="lead" id="cat-lead">Designer houses and niche perfumeries — selected for the duty-free counter and priced free of Kenyan VAT and import duty when collected in transit.</p>
+        <div class="meta-strip">
+          <span><b id="count-houses">12</b>fragrance houses</span>
+          <span><b>0%</b>VAT &amp; duty</span>
+          <span><b>50ml</b>traveller allowance</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="listing">
+  <div class="container">
+    <div class="listing-head">
+      <div class="filter-bar" id="filter-bar">
+        <button class="filter-chip active" data-filter="all">All</button>
+        <!-- subcat chips injected -->
+      </div>
+      <div class="right">
+        <span class="result-count" id="result-count"></span>
+        <select class="sort-select" id="sort-select" aria-label="Sort">
+          <option value="featured">Sort · Featured</option>
+          <option value="price-asc">Price · Low to high</option>
+          <option value="price-desc">Price · High to low</option>
+          <option value="name">Name · A–Z</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="product-grid" id="grid"></div>
+    <div class="empty" id="empty" style="display:none;">
+      <h3>No matches</h3>
+      <p>Try clearing your filters or <a href="search.html" style="border-bottom:1px solid currentColor;">searching the full catalogue</a>.</p>
+    </div>
+  </div>
+</section>
+
+<div id="kq-footer"></div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+  // ---- Determine category from filename ----
+  const PATH = location.pathname.split("/").pop();
+  const CAT = PATH.startsWith("electronics") ? "electronics" : "perfumes";
+
+  if (CAT === "electronics") {
+    document.title = "Electronics — Kenya Airways Duty-Free";
+    document.getElementById("bc").textContent = "Electronics";
+    document.getElementById("vol").textContent = "Volume II · Technology";
+    document.getElementById("cat-title").innerHTML = 'Tools for <em>the way</em><br/>back home.';
+    document.getElementById("cat-lead").textContent = "Phones, laptops, headphones and cameras from Apple, Samsung, Sony and Canon — at duty-free pricing, ready for in-flight or airside collection.";
+    document.getElementById("count-houses").textContent = "8";
+    document.querySelector(".meta-strip").innerHTML = `
+      <span><b>8</b>technology brands</span>
+      <span><b>0%</b>VAT & duty</span>
+      <span><b>USD 500</b>traveller allowance</span>`;
+    kqMount("electronics");
+  } else {
+    kqMount("perfumes");
+  }
+
+  // ---- Subcategory chips ----
+  const SUBCATS = {
+    perfumes: [
+      { id: "designer", label: "Designer" },
+      { id: "niche", label: "Niche & artisan" }
+    ],
+    electronics: [
+      { id: "smartphones", label: "Smartphones" },
+      { id: "laptops", label: "Laptops & tablets" },
+      { id: "audio", label: "Audio" },
+      { id: "cameras", label: "Cameras" }
+    ]
+  };
+  const filterBar = document.getElementById("filter-bar");
+  SUBCATS[CAT].forEach(sc => {
+    const btn = document.createElement("button");
+    btn.className = "filter-chip";
+    btn.dataset.filter = sc.id;
+    btn.textContent = sc.label;
+    filterBar.appendChild(btn);
+  });
+  // Add sale + new
+  ["sale", "new"].forEach(k => {
+    const btn = document.createElement("button");
+    btn.className = "filter-chip";
+    btn.dataset.filter = k;
+    btn.textContent = k === "sale" ? "On sale" : "New arrivals";
+    filterBar.appendChild(btn);
+  });
+
+  // ---- Read URL params ----
+  const params = new URLSearchParams(location.search);
+  const initialFilter = params.get("filter") || "all";
+  filterBar.querySelectorAll(".filter-chip").forEach(b => {
+    b.classList.toggle("active", b.dataset.filter === initialFilter);
+  });
+
+  // ---- State ----
+  const state = { filter: initialFilter, sort: "featured" };
+  document.getElementById("sort-select").addEventListener("change", e => {
+    state.sort = e.target.value; render();
+  });
+  filterBar.addEventListener("click", e => {
+    const b = e.target.closest(".filter-chip");
+    if (!b) return;
+    filterBar.querySelectorAll(".filter-chip").forEach(c => c.classList.remove("active"));
+    b.classList.add("active");
+    state.filter = b.dataset.filter;
+    render();
+  });
+
+  function render() {
+    let list = KQ_PRODUCTS.filter(p => p.category === CAT);
+    if (state.filter !== "all") {
+      if (state.filter === "sale") list = list.filter(p => p.was);
+      else if (state.filter === "new") list = list.filter(p => p.tag === "New" || p.tag === "Limited");
+      else list = list.filter(p => p.subcat === state.filter);
+    }
+    if (state.sort === "price-asc")  list.sort((a,b) => a.price - b.price);
+    if (state.sort === "price-desc") list.sort((a,b) => b.price - a.price);
+    if (state.sort === "name")       list.sort((a,b) => a.name.localeCompare(b.name));
+
+    const grid = document.getElementById("grid");
+    const empty = document.getElementById("empty");
+    grid.innerHTML = list.map(productCardHtml).join("");
+    empty.style.display = list.length ? "none" : "block";
+    grid.style.display = list.length ? "grid" : "none";
+    document.getElementById("result-count").textContent = `${list.length} item${list.length === 1 ? "" : "s"}`;
+    applyCurrency();
+  }
+  render();
+</script>
+</body>
+</html>

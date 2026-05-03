@@ -1,0 +1,43 @@
+
+> kenya-airways-duty-free-next@1.0.0 dev
+> next dev --port 3001
+
+   ▲ Next.js 15.5.15
+   - Local:        http://localhost:3001
+   - Network:      http://192.168.100.100:3001
+
+ ✓ Starting...
+ ✓ Ready in 3.4s
+ ○ Compiling /perfumes ...
+ ✓ Compiled /perfumes in 1144ms (629 modules)
+ GET /perfumes 200 in 1928ms
+ GET /perfumes 200 in 121ms
+ GET /perfumes 200 in 206ms
+ ○ Compiling / ...
+ ✓ Compiled / in 1192ms (637 modules)
+ GET / 200 in 1481ms
+ ○ Compiling /cart ...
+ ✓ Compiled /cart in 949ms (645 modules)
+ GET /cart 200 in 1143ms
+ GET / 200 in 126ms
+ GET / 200 in 619ms
+ ○ Compiling /search ...
+ ✓ Compiled /about in 4.6s (658 modules)
+ GET /search 200 in 6504ms
+ GET /about 200 in 4370ms
+ ○ Compiling /electronics ...
+ ✓ Compiled /electronics in 695ms (654 modules)
+ GET /electronics 200 in 967ms
+ ○ Compiling /product ...
+ ✓ Compiled /product in 1029ms (664 modules)
+ GET /product?id=e-airpods-pro 200 in 1572ms
+ GET /cart 200 in 76ms
+ ○ Compiling /checkout ...
+ ✓ Compiled /checkout in 752ms (667 modules)
+ GET /checkout 200 in 934ms
+ ✓ Compiled in 16.1s (254 modules)
+ ✓ Compiled in 20.4s (689 modules)
+ GET / 200 in 1194ms
+ ✓ Compiled in 2.7s (689 modules)
+ ✓ Compiled in 6.8s (703 modules)
+ GET / 200 in 1623ms

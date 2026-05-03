@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Kenya Airways Duty-Free — Tax-free for travelers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Roboto+Flex:opsz,wght@8..144,300;8..144,400;8..144,500;8..144,600;8..144,700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/styles.css"/>
+<style>
+  /* Home-specific */
+  .hero {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 0;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-elev);
+    position: relative;
+  }
+  @media (max-width: 880px) { .hero { grid-template-columns: 1fr; } }
+  .hero-left {
+    padding: var(--s-9) var(--s-7) var(--s-8) var(--s-8);
+    display: flex; flex-direction: column; justify-content: center;
+    position: relative; z-index: 2;
+  }
+  .kq-brand-stamp {
+    display: inline-flex; align-items: center; gap: 12px;
+    padding: 8px 14px 8px 8px;
+    background: var(--kq-red); color: #fff;
+    margin-bottom: var(--s-5); align-self: flex-start;
+    border-radius: 2px;
+  }
+  .kq-brand-stamp img { height: 36px; width: auto; display: block; }
+  .kq-brand-stamp span { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.85); border-left: 1px solid rgba(255,255,255,0.4); padding-left: 12px; }
+
+  /* hero slider */
+  .hero-right { position: relative; min-height: 720px; overflow: hidden; }
+  .hero-slider { position: absolute; inset: 0; }
+  .hero-slide {
+    position: absolute; inset: 0;
+    opacity: 0; transform: scale(1.06);
+    transition: opacity 1200ms var(--ease), transform 7000ms linear;
+  }
+  .hero-slide.active { opacity: 1; transform: scale(1); }
+  .hero-slide img { width: 100%; height: 100%; object-fit: cover; }
+  .hero-slide::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.45) 100%);
+  }
+  .hero-dots {
+    position: absolute; bottom: var(--s-5); right: var(--s-7); z-index: 5;
+    display: flex; gap: 8px;
+  }
+  .hero-dots button {
+    width: 36px; height: 2px; padding: 8px 0; background: none; border: none; cursor: pointer; position: relative;
+  }
+  .hero-dots button::after {
+    content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px;
+    background: rgba(255,255,255,0.3); transform: translateY(-50%);
+  }
+  .hero-dots button.active::after { background: #fff; }
+  .hero-caption {
+    position: absolute; bottom: var(--s-9); left: var(--s-7); right: 120px; z-index: 5;
+    color: #fff;
+  }
+  .hero-caption .eyebrow { color: rgba(255,255,255,0.8); }
+  .hero-caption h3 { font-family: var(--font-serif); color: #fff; font-size: var(--fs-2xl); margin-top: 6px; max-width: 24ch; }
+
+  /* marquee strip — animated brand ticker */
+  .brand-ticker {
+    overflow: hidden; padding: var(--s-4) 0;
+    background: var(--bg-elev); border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+  .brand-ticker::before, .brand-ticker::after {
+    content: ""; position: absolute; top: 0; bottom: 0; width: 80px; z-index: 2;
+    pointer-events: none;
+  }
+  .brand-ticker::before { left: 0; background: linear-gradient(90deg, var(--bg-elev), transparent); }
+  .brand-ticker::after  { right: 0; background: linear-gradient(-90deg, var(--bg-elev), transparent); }
+  .brand-track {
+    display: flex; gap: var(--s-9); width: max-content;
+    animation: ticker 40s linear infinite;
+    font-family: var(--font-serif); font-style: italic; font-size: var(--fs-2xl); color: var(--text-mut);
+  }
+  .brand-track span { white-space: nowrap; }
+  .brand-track .dot { color: var(--kq-red); }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* hero text fade-in */
+  .hero-left .eyebrow,
+  .hero-left h1,
+  .hero-left .lead,
+  .hero-left .actions,
+  .hero-left .stats { opacity: 0; transform: translateY(20px); animation: rise 800ms var(--ease) forwards; }
+  .hero-left h1     { animation-delay: 120ms; }
+  .hero-left .lead  { animation-delay: 240ms; }
+  .hero-left .actions { animation-delay: 360ms; }
+  .hero-left .stats { animation-delay: 480ms; }
+  @keyframes rise {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @media (max-width: 880px) { .hero-left { padding: var(--s-7) var(--s-5); } }
+  .hero-left .eyebrow { display:flex; align-items:center; gap:var(--s-3); }
+  .hero-left .eyebrow::before { content:""; width:32px; height:1px; background: var(--kq-red); display:inline-block; }
+  .hero-left h1 {
+    font-size: clamp(48px, 6.5vw, 96px);
+    line-height: 0.98;
+    margin-top: var(--s-5);
+    letter-spacing: -0.02em;
+  }
+  .hero-left h1 em { font-style: italic; color: var(--kq-red); font-weight: 300; }
+  .hero-left .lead {
+    font-size: var(--fs-lg);
+    color: var(--text-mut);
+    max-width: 46ch;
+    margin-top: var(--s-5);
+    line-height: 1.6;
+  }
+  .hero-left .actions { display:flex; gap:var(--s-3); margin-top: var(--s-7); flex-wrap: wrap; }
+  .hero-left .stats {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: var(--s-5);
+    margin-top: var(--s-8);
+    padding-top: var(--s-5);
+    border-top: 1px solid var(--border);
+  }
+  .hero-left .stats .stat .num { font-family: var(--font-serif); font-size: 36px; line-height:1; }
+  .hero-left .stats .stat .lbl { font-size: var(--fs-xs); letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-mut); margin-top: 6px; }
+  .hero-right .floating {
+    position: absolute; bottom: var(--s-7); left: var(--s-7); right: var(--s-7);
+    background: var(--bg-elev);
+    padding: var(--s-5);
+    display: flex; gap: var(--s-4); align-items: center;
+    border-left: 3px solid var(--kq-red);
+  }
+  .hero-right .floating .price { font-family: var(--font-serif); font-size: 28px; }
+  .hero-right .floating .meta { flex: 1; }
+  @media (max-width: 880px) { .hero-right { min-height: 480px; } }
+
+  /* Categories */
+  .cat-split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-1); margin-top: var(--s-8); }
+  @media (max-width: 760px) { .cat-split { grid-template-columns: 1fr; } }
+  .cat-card {
+    position: relative; aspect-ratio: 5/3.6;
+    overflow: hidden; cursor: pointer;
+    background: var(--ink);
+  }
+  .cat-card img { width:100%; height:100%; object-fit:cover; opacity: 0.85; transition: transform 800ms var(--ease), opacity 400ms; }
+  .cat-card:hover img { transform: scale(1.04); opacity: 1; }
+  .cat-card .body {
+    position: absolute; inset: 0;
+    padding: var(--s-7);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    color: #fff;
+    background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.6) 100%);
+  }
+  .cat-card .body .num { font-family: var(--font-serif); font-style: italic; font-weight: 300; opacity: 0.7; font-size: 80px; line-height: 1; position:absolute; top: var(--s-5); left: var(--s-5); }
+  .cat-card .body .eyebrow { color: rgba(255,255,255,0.7); }
+  .cat-card .body h3 { color:#fff; font-size: 56px; margin-top: var(--s-2); }
+  .cat-card .body p { color: rgba(255,255,255,0.75); margin-top: var(--s-2); max-width: 36ch; }
+  .cat-card .body .arrow { margin-top: var(--s-5); font-size: var(--fs-xs); letter-spacing: 0.18em; text-transform: uppercase; display:inline-flex; align-items:center; gap: var(--s-2); }
+
+  /* Editorial pull */
+  .pull-quote {
+    margin: var(--s-10) auto;
+    max-width: 860px;
+    text-align: center;
+    padding: 0 var(--s-5);
+  }
+  .pull-quote .mark { font-family: var(--font-serif); font-style: italic; color: var(--kq-red); font-size: 80px; line-height: 1; }
+  .pull-quote h2 { font-size: clamp(28px, 3.6vw, 48px); font-style: italic; font-weight: 300; line-height: 1.25; margin-top: var(--s-4); }
+  .pull-quote .cite { margin-top: var(--s-5); font-size: var(--fs-xs); letter-spacing: 0.22em; text-transform: uppercase; color: var(--text-mut); }
+
+  /* Story strip */
+  .story-strip {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: var(--s-7); margin-top: var(--s-8);
+  }
+  @media (max-width: 760px) { .story-strip { grid-template-columns: 1fr; } }
+  .story {
+    display: flex; flex-direction: column; gap: var(--s-4);
+  }
+  .story .imgwrap { aspect-ratio: 4/3; overflow:hidden; background: var(--bg-inset); }
+  .story .imgwrap img { width:100%; height:100%; object-fit:cover; transition: transform 600ms var(--ease); }
+  .story:hover .imgwrap img { transform: scale(1.04); }
+  .story .num { font-family: var(--font-serif); font-style: italic; color: var(--kq-red); font-size: 44px; line-height: 1; }
+  .story h3 { font-size: var(--fs-2xl); }
+  .story p { color: var(--text-mut); }
+
+  /* Allowance band */
+  .allow-band {
+    background: var(--ink); color: #d8cfba;
+    padding: var(--s-9) 0;
+    margin-top: var(--s-10);
+  }
+  .allow-band h2 { color:#fff; font-size: var(--fs-4xl); }
+  .allow-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: var(--s-7); margin-top: var(--s-7);
+  }
+  @media (max-width: 880px) { .allow-grid { grid-template-columns: 1fr 1fr; } }
+  .allow-item .k { font-family: var(--font-serif); font-size: 56px; color:#fff; }
+  .allow-item .v { font-size: var(--fs-sm); color: #c2c0bf; margin-top: var(--s-2); line-height: 1.55; }
+
+  /* Section spacing */
+  section { padding: var(--s-9) 0; }
+  section.tight { padding: var(--s-7) 0; }
+</style>
+</head>
+<body>
+<div id="kq-header"></div>
+
+<!-- ========= HERO ========= -->
+<section class="hero" style="padding: 0;">
+  <div class="hero-left">
+    <div class="kq-brand-stamp">
+      <img src="assets/kq-logo.png" alt="Kenya Airways"/>
+      <span>Duty-Free</span>
+    </div>
+    <span class="eyebrow">A duty-free flight, on board &amp; on ground</span>
+    <h1>The journey, <em>refined</em>.<br/>Tax-free, always.</h1>
+    <p class="lead">Pre-order designer fragrance and the season's most-wanted electronics at duty-free prices. Collect on board your Kenya Airways flight, or at our JKIA pickup desk on arrival.</p>
+    <div class="actions">
+      <a href="perfumes.html" class="btn btn-red">Shop perfumes ${"".concat()} </a>
+      <a href="electronics.html" class="btn btn-outline">Shop electronics</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="num">0%</div><div class="lbl">VAT &amp; duty</div></div>
+      <div class="stat"><div class="num">48 hrs</div><div class="lbl">Pre-order window</div></div>
+      <div class="stat"><div class="num">JKIA</div><div class="lbl">Airside pickup</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-slider" id="hero-slider">
+      <div class="hero-slide active" data-cap-eye="Edition 02 · Fragrance" data-cap="Maison Francis Kurkdjian — Baccarat Rouge 540">
+        <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=1600&auto=format&fit=crop" alt=""/>
+      </div>
+      <div class="hero-slide" data-cap-eye="Edition 02 · Technology" data-cap="Sony WH-1000XM5 — silence, redesigned">
+        <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=1600&auto=format&fit=crop" alt=""/>
+      </div>
+      <div class="hero-slide" data-cap-eye="Edition 02 · Fragrance" data-cap="Tom Ford Black Orchid — alluring &amp; rare">
+        <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?w=1600&auto=format&fit=crop" alt=""/>
+      </div>
+      <div class="hero-slide" data-cap-eye="Edition 02 · Technology" data-cap="iPhone 15 Pro Max — titanium duty-free">
+        <img src="https://images.unsplash.com/photo-1696446702094-ff7af00f1aa3?w=1600&auto=format&fit=crop" alt=""/>
+      </div>
+      <div class="hero-slide" data-cap-eye="Edition 02 · Fragrance" data-cap="Chanel N°5 — the original abstract">
+        <img src="https://images.unsplash.com/photo-1615634260167-c8cdede054de?w=1600&auto=format&fit=crop" alt=""/>
+      </div>
+    </div>
+    <div class="hero-caption" id="hero-caption">
+      <span class="eyebrow" id="hero-eye">Edition 02 · Fragrance</span>
+      <h3 id="hero-h3">Maison Francis Kurkdjian — Baccarat Rouge 540</h3>
+    </div>
+    <div class="hero-dots" id="hero-dots"></div>
+  </div>
+</section>
+
+<!-- ========= BRAND TICKER ========= -->
+<div class="brand-ticker">
+  <div class="brand-track">
+    <span>Dior</span><span class="dot">·</span><span>Chanel</span><span class="dot">·</span><span>Tom Ford</span><span class="dot">·</span><span>Creed</span><span class="dot">·</span><span>Apple</span><span class="dot">·</span><span>Sony</span><span class="dot">·</span><span>Byredo</span><span class="dot">·</span><span>Maison Francis Kurkdjian</span><span class="dot">·</span><span>Samsung</span><span class="dot">·</span><span>Canon</span><span class="dot">·</span><span>Bose</span><span class="dot">·</span><span>Jo Malone</span><span class="dot">·</span>
+    <span>Dior</span><span class="dot">·</span><span>Chanel</span><span class="dot">·</span><span>Tom Ford</span><span class="dot">·</span><span>Creed</span><span class="dot">·</span><span>Apple</span><span class="dot">·</span><span>Sony</span><span class="dot">·</span><span>Byredo</span><span class="dot">·</span><span>Maison Francis Kurkdjian</span><span class="dot">·</span><span>Samsung</span><span class="dot">·</span><span>Canon</span><span class="dot">·</span><span>Bose</span><span class="dot">·</span><span>Jo Malone</span><span class="dot">·</span>
+  </div>
+</div>
+
+<!-- ========= TAX-FREE STRIP ========= -->
+<div class="taxfree-strip">
+  <span>Free in-flight delivery · </span>
+  <b>0% VAT · 0% Duty · 0% Surprises</b>
+  <span> · Pre-order up to 48 hrs before take-off</span>
+</div>
+
+<!-- ========= CATEGORY SPLIT ========= -->
+<section>
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">The Edit</span>
+        <h2 class="mt-4">Two collections,<br/>one tax-free counter.</h2>
+      </div>
+      <p class="lead">Curated each quarter by our duty-free buyers in Nairobi, Paris and Dubai — every bottle and every device priced free of Kenyan VAT and import duty when purchased in transit.</p>
+    </div>
+
+    <div class="cat-split">
+      <a class="cat-card" href="perfumes.html">
+        <img src="https://images.unsplash.com/photo-1615634260167-c8cdede054de?w=1400&auto=format&fit=crop" alt="Perfumes"/>
+        <div class="body">
+          <span class="num">01</span>
+          <span class="eyebrow">Volume I</span>
+          <h3>Fragrance</h3>
+          <p>Designer houses and niche perfumeries — Dior, Chanel, Tom Ford, Creed, Byredo, Maison Francis Kurkdjian.</p>
+          <span class="arrow">Enter the boutique →</span>
+        </div>
+      </a>
+      <a class="cat-card" href="electronics.html">
+        <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=1400&auto=format&fit=crop" alt="Electronics"/>
+        <div class="body">
+          <span class="num">02</span>
+          <span class="eyebrow">Volume II</span>
+          <h3>Technology</h3>
+          <p>Smartphones, laptops, audio and cameras from Apple, Sony, Samsung and Canon — duty-free.</p>
+          <span class="arrow">Enter the boutique →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========= FEATURED PRODUCTS ========= -->
+<section style="background: var(--bg-elev); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Bestsellers · Edition 02</span>
+        <h2 class="mt-4">Most ordered <em style="font-style:italic; color: var(--kq-red);">on board</em></h2>
+      </div>
+      <div class="right"><a href="perfumes.html">View the catalogue</a></div>
+    </div>
+    <div class="product-grid" id="featured-grid"></div>
+  </div>
+</section>
+
+<!-- ========= EDITORIAL PULL ========= -->
+<section>
+  <div class="pull-quote">
+    <div class="mark">"</div>
+    <h2>The privilege of travel was never about the seat. It was the small luxuries you brought home.</h2>
+    <div class="cite">— The Kenya Airways Duty-Free Journal · Issue 04</div>
+  </div>
+</section>
+
+<!-- ========= STORIES ========= -->
+<section style="border-top: 1px solid var(--border);">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">The Journal</span>
+        <h2 class="mt-4">Stories from <em style="font-style:italic; color: var(--kq-red);">37,000 ft</em></h2>
+      </div>
+      <div class="right"><a href="about.html">Read the journal</a></div>
+    </div>
+    <div class="story-strip">
+      <a class="story" href="about.html">
+        <div class="imgwrap"><img src="https://images.unsplash.com/photo-1523293182086-7651a899d37f?w=900&auto=format&fit=crop" alt=""/></div>
+        <span class="num">01</span>
+        <span class="eyebrow">Fragrance</span>
+        <h3>How the world's perfumers compose for altitude</h3>
+        <p>At 11,000 metres, the nose works differently. We spoke to four houses about scents built for the sky.</p>
+      </a>
+      <a class="story" href="about.html">
+        <div class="imgwrap"><img src="https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?w=900&auto=format&fit=crop" alt=""/></div>
+        <span class="num">02</span>
+        <span class="eyebrow">Technology</span>
+        <h3>The traveller's case for buying tech in transit</h3>
+        <p>Why duty-free pricing on the new generation of laptops finally outpaces the high street.</p>
+      </a>
+      <a class="story" href="about.html">
+        <div class="imgwrap"><img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=900&auto=format&fit=crop" alt=""/></div>
+        <span class="num">03</span>
+        <span class="eyebrow">Service</span>
+        <h3>Inside the JKIA airside pickup desk</h3>
+        <p>From pre-order to your hand, on the way to the gate — 11 minutes, on average.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========= TAX-FREE EXPLAINER BAND ========= -->
+<section class="allow-band" style="margin-top:0;">
+  <div class="container">
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: var(--s-8); align-items:end;">
+      <div>
+        <span class="eyebrow" style="color: var(--gold);">The duty-free promise</span>
+        <h2 class="mt-4">Tax-free for travelers,<br/>quietly engineered.</h2>
+      </div>
+      <p style="color:#c2c0bf;">When you shop with Kenya Airways Duty-Free, you pay no VAT and no import duty — provided you collect in-flight or in our secure airside zone at JKIA. We do the paperwork; you keep the saving.</p>
+    </div>
+    <div class="allow-grid">
+      <div class="allow-item">
+        <div class="k">200</div>
+        <div class="v">cigarettes per traveller, or 50 cigars / 250g tobacco</div>
+      </div>
+      <div class="allow-item">
+        <div class="k">1L</div>
+        <div class="v">spirits over 22% ABV, or 2L wine / champagne</div>
+      </div>
+      <div class="allow-item">
+        <div class="k">50ml</div>
+        <div class="v">perfume + 250ml eau de toilette per traveller</div>
+      </div>
+      <div class="allow-item">
+        <div class="k">USD 500</div>
+        <div class="v">other goods, including electronics, per international arrival</div>
+      </div>
+    </div>
+    <div style="margin-top: var(--s-7);">
+      <a href="about.html#allowances" class="btn btn-red">Read full allowance guide</a>
+    </div>
+  </div>
+</section>
+
+<div id="kq-footer"></div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+  kqMount("home");
+
+  // ===== Hero slider =====
+  (function heroSlider(){
+    const slides = document.querySelectorAll(".hero-slide");
+    const dotsRoot = document.getElementById("hero-dots");
+    const eye = document.getElementById("hero-eye");
+    const h3  = document.getElementById("hero-h3");
+    let idx = 0;
+    slides.forEach((_, i) => {
+      const b = document.createElement("button");
+      b.className = i === 0 ? "active" : "";
+      b.setAttribute("aria-label", "Slide " + (i+1));
+      b.addEventListener("click", () => go(i, true));
+      dotsRoot.appendChild(b);
+    });
+    function go(n, manual) {
+      slides[idx].classList.remove("active");
+      dotsRoot.children[idx].classList.remove("active");
+      idx = (n + slides.length) % slides.length;
+      slides[idx].classList.add("active");
+      dotsRoot.children[idx].classList.add("active");
+      const s = slides[idx];
+      eye.textContent = s.dataset.capEye;
+      h3.innerHTML = s.dataset.cap;
+      if (manual) { clearInterval(timer); timer = setInterval(() => go(idx + 1), 5000); }
+    }
+    let timer = setInterval(() => go(idx + 1), 5000);
+  })();
+  // Featured grid — pick 4 with badges
+  const featured = ["p-dior-sauvage", "p-tomford-noir", "e-iphone15pro", "e-sony-1000xm5"];
+  const grid = document.getElementById("featured-grid");
+  grid.innerHTML = featured.map(id => {
+    const p = KQ_PRODUCTS.find(p => p.id === id);
+    return p ? productCardHtml(p) : "";
+  }).join("");
+  applyCurrency();
+</script>
+</body>
+</html>

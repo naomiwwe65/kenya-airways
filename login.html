@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Sign in — Kenya Airways Duty-Free</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Roboto+Flex:opsz,wght@8..144,300;8..144,400;8..144,500;8..144,600;8..144,700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/styles.css"/>
+<style>
+  .auth { display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100vh - 80px); }
+  @media (max-width: 880px) { .auth { grid-template-columns: 1fr; min-height: 0; } .auth-image { display: none; } }
+  .auth-form { padding: var(--s-9) var(--s-7); display: flex; flex-direction: column; justify-content: center; max-width: 540px; margin: 0 auto; width: 100%; }
+  .auth-form .num { font-family: var(--font-serif); font-style: italic; color: var(--kq-red); font-size: 64px; line-height: 1; }
+  .auth-form h1 { font-size: clamp(36px, 4vw, 56px); line-height: 1.05; margin-top: var(--s-3); }
+  .auth-form h1 em { color: var(--kq-red); font-style: italic; font-weight: 300; }
+  .auth-form .lead { color: var(--text-mut); margin-top: var(--s-3); margin-bottom: var(--s-6); max-width: 44ch; }
+
+  .auth-image { background: var(--ink); position: relative; overflow: hidden; }
+  .auth-image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.85; }
+  .auth-image .quote {
+    position: absolute; bottom: var(--s-8); left: var(--s-7); right: var(--s-7);
+    color: #fff;
+  }
+  .auth-image .quote .mk { font-family: var(--font-serif); font-style: italic; color: var(--kq-red); font-size: 80px; line-height: 1; }
+  .auth-image .quote h2 { font-size: var(--fs-3xl); font-style: italic; font-weight: 300; line-height: 1.2; margin-top: var(--s-3); color: #fff; max-width: 24ch; }
+  .auth-image .quote .cite { margin-top: var(--s-4); font-size: var(--fs-xs); letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.7); }
+
+  .tabs { display: flex; gap: 0; margin-bottom: var(--s-5); border-bottom: 1px solid var(--border); }
+  .tabs button {
+    flex: 1; padding: var(--s-3); background: none; border: none;
+    border-bottom: 2px solid transparent; margin-bottom: -1px;
+    font-size: var(--fs-xs); letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--text-mut); cursor: pointer;
+  }
+  .tabs button.active { color: var(--text); border-bottom-color: var(--kq-red); }
+  .auth-pane { display: none; }
+  .auth-pane.active { display: block; }
+  .or-row { display: flex; align-items: center; gap: var(--s-4); margin: var(--s-5) 0; color: var(--text-faint); font-size: var(--fs-xs); letter-spacing: 0.16em; text-transform: uppercase; }
+  .or-row::before, .or-row::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+  .social { display: flex; gap: var(--s-3); }
+  .social .btn { flex: 1; }
+</style>
+</head>
+<body>
+<div id="kq-header"></div>
+
+<section class="auth">
+  <div class="auth-form">
+    <span class="num">·</span>
+    <h1 id="auth-title">Welcome <em>back</em>.</h1>
+    <p class="lead" id="auth-lead">Sign in to access your tax-free orders, wishlist and Flying Blue miles.</p>
+
+    <div class="tabs">
+      <button class="active" data-tab="signin">Sign in</button>
+      <button data-tab="signup">Create account</button>
+    </div>
+
+    <div class="auth-pane active" data-pane="signin">
+      <form id="signin-form">
+        <div class="field"><label>Email</label><input type="email" required value="wanjiku.m@example.com"/></div>
+        <div class="field"><label>Password</label><input type="password" required value="••••••••"/></div>
+        <div style="display:flex; justify-content: space-between; align-items: center; margin-bottom: var(--s-4); font-size: var(--fs-sm);">
+          <label style="display:flex; align-items:center; gap: var(--s-2); color: var(--text-mut);"><input type="checkbox" checked/> Stay signed in</label>
+          <a href="#" style="border-bottom: 1px solid currentColor; color: var(--text-mut); font-size: var(--fs-xs); letter-spacing: 0.14em; text-transform: uppercase;">Forgot password</a>
+        </div>
+        <button type="submit" class="btn btn-red btn-block btn-lg">Sign in</button>
+      </form>
+
+      <div class="or-row">or</div>
+      <div class="social">
+        <button class="btn btn-outline" onclick="loginAs('Flying Blue Member')">Flying Blue</button>
+        <button class="btn btn-outline" onclick="loginAs('Wanjiku Mwangi')">Apple</button>
+        <button class="btn btn-outline" onclick="loginAs('Wanjiku Mwangi')">Google</button>
+      </div>
+    </div>
+
+    <div class="auth-pane" data-pane="signup">
+      <form id="signup-form">
+        <div class="field-row">
+          <div class="field"><label>First name</label><input id="su-fn" required/></div>
+          <div class="field"><label>Last name</label><input id="su-ln" required/></div>
+        </div>
+        <div class="field"><label>Email</label><input id="su-em" type="email" required/></div>
+        <div class="field"><label>Password</label><input type="password" required minlength="8"/></div>
+        <div class="field"><label>Flying Blue # (optional)</label><input placeholder="Earn 1,000 welcome miles"/></div>
+        <p style="font-size: var(--fs-xs); color: var(--text-mut); margin-bottom: var(--s-4); line-height: 1.6;">By creating an account you agree to the Kenya Airways Duty-Free terms of service. Your tax-free purchases are tied to your boarding pass.</p>
+        <button type="submit" class="btn btn-red btn-block btn-lg">Create account</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="auth-image">
+    <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1400&auto=format&fit=crop" alt="Sky over Africa"/>
+    <div class="quote">
+      <div class="mk">"</div>
+      <h2>Every flight, a small ceremony.</h2>
+      <div class="cite">— The Pride of Africa · Since 1977</div>
+    </div>
+  </div>
+</section>
+
+<div id="kq-footer"></div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+  kqMount();
+
+  // tabs
+  if (location.hash === "#signup") {
+    document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("active", b.dataset.tab === "signup"));
+    document.querySelectorAll(".auth-pane").forEach(p => p.classList.toggle("active", p.dataset.pane === "signup"));
+    document.getElementById("auth-title").innerHTML = 'Begin <em>here</em>.';
+    document.getElementById("auth-lead").textContent = "Create an account to start earning Flying Blue miles on every duty-free order.";
+  }
+  document.querySelectorAll(".tabs button").forEach(b => {
+    b.addEventListener("click", () => {
+      document.querySelectorAll(".tabs button").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      document.querySelectorAll(".auth-pane").forEach(p => p.classList.toggle("active", p.dataset.pane === b.dataset.tab));
+      if (b.dataset.tab === "signup") {
+        document.getElementById("auth-title").innerHTML = 'Begin <em>here</em>.';
+        document.getElementById("auth-lead").textContent = "Create an account to start earning Flying Blue miles on every duty-free order.";
+      } else {
+        document.getElementById("auth-title").innerHTML = 'Welcome <em>back</em>.';
+        document.getElementById("auth-lead").textContent = "Sign in to access your tax-free orders, wishlist and Flying Blue miles.";
+      }
+    });
+  });
+
+  function loginAs(name) {
+    setUser({ name, email: name.split(" ")[0].toLowerCase() + "@example.com" });
+    location.href = "account.html";
+  }
+  window.loginAs = loginAs;
+
+  document.getElementById("signin-form").addEventListener("submit", e => {
+    e.preventDefault();
+    setUser({ name: "Wanjiku Mwangi", email: "wanjiku.m@example.com" });
+    toast("Welcome back");
+    setTimeout(() => location.href = "account.html", 600);
+  });
+  document.getElementById("signup-form").addEventListener("submit", e => {
+    e.preventDefault();
+    const name = document.getElementById("su-fn").value + " " + document.getElementById("su-ln").value;
+    setUser({ name, email: document.getElementById("su-em").value });
+    toast("Account created");
+    setTimeout(() => location.href = "account.html", 600);
+  });
+</script>
+</body>
+</html>

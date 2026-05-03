@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Product — Kenya Airways Duty-Free</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Roboto+Flex:opsz,wght@8..144,300;8..144,400;8..144,500;8..144,600;8..144,700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/styles.css"/>
+<style>
+  .pdp { display: grid; grid-template-columns: 1.2fr 1fr; gap: var(--s-8); padding: var(--s-7) 0 var(--s-9); }
+  @media (max-width: 880px) { .pdp { grid-template-columns: 1fr; gap: var(--s-6); } }
+  .gallery { display: grid; grid-template-columns: 80px 1fr; gap: var(--s-3); }
+  .gallery-thumbs { display: flex; flex-direction: column; gap: var(--s-2); }
+  .gallery-thumbs button {
+    width: 80px; height: 100px; padding: 0; border: 1px solid var(--border);
+    background: var(--bg-inset); cursor: pointer; overflow: hidden;
+  }
+  .gallery-thumbs button.active { border-color: var(--ink); border-width: 2px; }
+  .gallery-thumbs img { width: 100%; height: 100%; object-fit: cover; }
+  .gallery-main {
+    aspect-ratio: 4/5; background: var(--bg-inset); overflow: hidden; position: relative;
+  }
+  .gallery-main img { width: 100%; height: 100%; object-fit: cover; }
+  .gallery-main .badge {
+    position: absolute; top: var(--s-4); left: var(--s-4);
+    background: var(--kq-red); color: #fff; padding: 4px var(--s-3);
+    font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600;
+  }
+  @media (max-width: 880px) { .gallery { grid-template-columns: 1fr; } .gallery-thumbs { flex-direction: row; } .gallery-thumbs button { width: 60px; height: 70px; } }
+
+  .pdp-info { display: flex; flex-direction: column; gap: var(--s-4); }
+  .pdp-info .brand { font-size: var(--fs-xs); letter-spacing: 0.22em; text-transform: uppercase; color: var(--text-mut); font-weight: 500; }
+  .pdp-info h1 { font-size: clamp(36px, 4vw, 56px); line-height: 1.05; }
+  .pdp-info .size { color: var(--text-mut); font-size: var(--fs-md); }
+  .pdp-info .rating { display: flex; gap: var(--s-2); align-items: center; color: var(--gold); font-size: var(--fs-xs); }
+  .pdp-info .rating .stars { display: flex; gap: 1px; }
+  .pdp-info .rating a { color: var(--text-mut); border-bottom: 1px solid var(--border); padding-bottom: 1px; letter-spacing: 0.08em; }
+  .pdp-price-row { display: flex; gap: var(--s-3); align-items: baseline; padding: var(--s-3) 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .pdp-price { font-family: var(--font-serif); font-size: var(--fs-3xl); }
+  .pdp-was { color: var(--text-faint); text-decoration: line-through; font-size: var(--fs-lg); }
+  .pdp-saving { color: var(--kq-red); font-size: var(--fs-xs); letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; }
+  .pdp-tax { font-family: var(--font-serif); font-style: italic; color: var(--gold); font-size: var(--fs-md); }
+  .pdp-desc { color: var(--text-mut); line-height: 1.7; max-width: 50ch; }
+
+  .variant-row { display: flex; flex-direction: column; gap: var(--s-3); }
+  .variant-row .lbl { font-size: var(--fs-xs); letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-mut); }
+  .variant-grid { display: flex; gap: var(--s-2); flex-wrap: wrap; }
+  .variant-grid button {
+    padding: var(--s-3) var(--s-4); border: 1px solid var(--border); background: transparent;
+    font-size: var(--fs-sm); cursor: pointer; min-height: 44px; transition: all var(--dur-fast);
+  }
+  .variant-grid button:hover { border-color: var(--text); }
+  .variant-grid button.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  .pdp-actions { display: flex; gap: var(--s-3); margin-top: var(--s-3); }
+  .pdp-actions .qty { height: 56px; }
+  .pdp-actions .qty button { height: 56px; width: 48px; }
+  .pdp-actions .qty input { height: 56px; width: 48px; }
+
+  .features {
+    display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3) var(--s-5);
+    padding: var(--s-5) 0;
+    border-top: 1px solid var(--border);
+  }
+  .features div { display: flex; gap: var(--s-3); align-items: flex-start; font-size: var(--fs-sm); color: var(--text-mut); }
+  .features div::before { content: "·"; color: var(--kq-red); font-size: 24px; line-height: 1; }
+
+  .accordion { border-top: 1px solid var(--border); }
+  .accordion details { border-bottom: 1px solid var(--border); }
+  .accordion summary {
+    list-style: none; cursor: pointer; padding: var(--s-4) 0;
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--font-sans); font-size: var(--fs-xs); letter-spacing: 0.16em; text-transform: uppercase; font-weight: 500;
+  }
+  .accordion summary::-webkit-details-marker { display: none; }
+  .accordion summary::after { content: "+"; font-size: 20px; color: var(--text-mut); }
+  .accordion details[open] summary::after { content: "−"; }
+  .accordion .ac-body { padding: 0 0 var(--s-5); color: var(--text-mut); font-size: var(--fs-sm); line-height: 1.7; }
+
+  .related { padding: var(--s-9) 0; border-top: 1px solid var(--border); }
+  .related h2 { font-size: var(--fs-3xl); margin-bottom: var(--s-7); }
+  .related h2 em { color: var(--kq-red); font-style: italic; font-weight: 300; }
+
+  .duty-callout {
+    background: var(--bg-inset); padding: var(--s-5);
+    display: flex; gap: var(--s-4); align-items: flex-start;
+    border-left: 3px solid var(--kq-red);
+    margin-top: var(--s-4);
+  }
+  .duty-callout .ic { font-family: var(--font-serif); font-style: italic; color: var(--kq-red); font-size: 32px; line-height: 1; }
+  .duty-callout p { font-size: var(--fs-sm); color: var(--text-mut); line-height: 1.6; }
+  .duty-callout p b { color: var(--text); }
+</style>
+</head>
+<body>
+<div id="kq-header"></div>
+
+<div class="container">
+  <div class="breadcrumb" id="breadcrumb">
+    <a href="index.html">Home</a> <span>/</span>
+    <a href="#" id="bc-cat">Category</a> <span>/</span>
+    <span id="bc-name">Loading…</span>
+  </div>
+
+  <div class="pdp" id="pdp"></div>
+</div>
+
+<section class="related">
+  <div class="container">
+    <h2>You might also <em>love</em></h2>
+    <div class="product-grid" id="related-grid"></div>
+  </div>
+</section>
+
+<div id="kq-footer"></div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+  kqMount();
+  const id = new URLSearchParams(location.search).get("id") || "p-dior-sauvage";
+  const p = KQ_PRODUCTS.find(x => x.id === id) || KQ_PRODUCTS[0];
+  const isPerfume = p.category === "perfumes";
+
+  document.title = `${p.brand} ${p.name} — Kenya Airways Duty-Free`;
+  document.getElementById("bc-cat").href = isPerfume ? "perfumes.html" : "electronics.html";
+  document.getElementById("bc-cat").textContent = isPerfume ? "Perfumes" : "Electronics";
+  document.getElementById("bc-name").textContent = p.name;
+
+  const sizeOptions = isPerfume
+    ? (p.size.includes("70ml") ? ["70ml", "100ml"] : ["50ml", "100ml"])
+    : [p.size];
+  const colorOptions = isPerfume ? null : ["Natural", "Graphite", "Silver"];
+
+  const pdp = document.getElementById("pdp");
+  pdp.innerHTML = `
+    <div class="gallery">
+      <div class="gallery-thumbs" id="thumbs">
+        <button class="active" data-img="${p.img}"><img src="${p.img}" alt=""/></button>
+        <button data-img="${p.img2}"><img src="${p.img2}" alt=""/></button>
+        <button data-img="${p.img}"><img src="${p.img}" alt=""/></button>
+      </div>
+      <div class="gallery-main">
+        <img id="main-img" src="${p.img}" alt="${p.brand} ${p.name}"/>
+        ${p.tag ? `<span class="badge">${p.tag}</span>` : ""}
+      </div>
+    </div>
+    <div class="pdp-info">
+      <span class="brand">${p.brand}</span>
+      <h1>${p.name}</h1>
+      <span class="size">${p.size}</span>
+      <div class="rating">
+        <span class="stars">★★★★★</span>
+        <span class="text-mut" style="color:var(--text-mut);">4.${Math.floor(Math.random()*4)+5} · </span>
+        <a href="#reviews">${Math.floor(Math.random()*400+120)} reviews</a>
+      </div>
+
+      <div class="pdp-price-row">
+        <span class="pdp-price" data-price="${p.price}">$${p.price}</span>
+        ${p.was ? `<span class="pdp-was" data-price="${p.was}">$${p.was}</span>` : ""}
+        ${p.was ? `<span class="pdp-saving">Save ${Math.round((1-p.price/p.was)*100)}%</span>` : ""}
+        <span style="flex:1;"></span>
+        <span class="pdp-tax">tax-free</span>
+      </div>
+
+      <p class="pdp-desc">${p.desc}</p>
+
+      <div class="variant-row">
+        <span class="lbl">${isPerfume ? "Size" : "Configuration"}</span>
+        <div class="variant-grid" id="size-grid">
+          ${sizeOptions.map((s,i) => `<button class="${i===sizeOptions.indexOf(p.size)||i===0 && !sizeOptions.includes(p.size) ? 'active' : ''}" data-v="${s}">${s}</button>`).join("")}
+        </div>
+      </div>
+
+      ${colorOptions ? `
+        <div class="variant-row">
+          <span class="lbl">Finish</span>
+          <div class="variant-grid" id="color-grid">
+            ${colorOptions.map((c,i) => `<button class="${i===0?'active':''}" data-v="${c}">${c}</button>`).join("")}
+          </div>
+        </div>` : ""}
+
+      <div class="pdp-actions">
+        <div class="qty">
+          <button id="qm">−</button>
+          <input id="qi" type="text" value="1" readonly aria-label="Quantity"/>
+          <button id="qp">+</button>
+        </div>
+        <button class="btn btn-red btn-lg" style="flex:1;" id="add-btn">Add to bag · <span data-price="${p.price}">$${p.price}</span></button>
+      </div>
+
+      <button class="btn btn-outline" id="fav-btn">${isFav(p.id) ? "♥ Saved to wishlist" : "♡ Add to wishlist"}</button>
+
+      <div class="duty-callout">
+        <span class="ic">⊘</span>
+        <p><b>Tax-free for travelers.</b> This price excludes Kenyan VAT (16%) and import duty. Available for in-flight purchase on your Kenya Airways flight or pickup at the JKIA airside duty-free desk on departure or arrival.</p>
+      </div>
+
+      <div class="features">
+        ${(p.notes || []).map(n => `<div>${n}</div>`).join("")}
+      </div>
+
+      <div class="accordion">
+        <details open>
+          <summary>${isPerfume ? "The composition" : "Specifications"}</summary>
+          <div class="ac-body">
+            ${isPerfume
+              ? `Top notes — ${(p.notes||[])[0] || ""}, brightening the opening. Heart — ${(p.notes||[])[1] || ""} and ${(p.notes||[])[2] || ""}, layered through the day. Base — ${(p.notes||[])[3] || ""}, a long, lingering trail. Composed in France, bottled for travel.`
+              : `Includes ${p.brand} ${p.name} (${p.size}), original retail box, charging cable, and KQ Duty-Free certificate of authenticity. Manufacturer's international warranty applies.`}
+          </div>
+        </details>
+        <details>
+          <summary>Delivery &amp; collection</summary>
+          <div class="ac-body">Pre-order at least 24 hours before your flight. Collect on board (cabin crew will deliver to your seat) or at the JKIA airside pickup desk after security. Free for all Kenya Airways travelers — proof of boarding pass required.</div>
+        </details>
+        <details>
+          <summary>Returns</summary>
+          <div class="ac-body">Unopened products may be returned within 30 days of collection for a full refund. Fragrance and headphones must remain factory-sealed. See our returns policy for details.</div>
+        </details>
+      </div>
+    </div>
+  `;
+
+  // Thumb interaction
+  document.getElementById("thumbs").addEventListener("click", e => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    document.querySelectorAll("#thumbs button").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    document.getElementById("main-img").src = b.dataset.img;
+  });
+
+  // Variant chips
+  document.querySelectorAll(".variant-grid").forEach(g => {
+    g.addEventListener("click", e => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      g.querySelectorAll("button").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+    });
+  });
+
+  // Quantity
+  let q = 1;
+  const qi = document.getElementById("qi");
+  document.getElementById("qm").addEventListener("click", () => { q = Math.max(1, q - 1); qi.value = q; });
+  document.getElementById("qp").addEventListener("click", () => { q = Math.min(10, q + 1); qi.value = q; });
+
+  // Add to bag
+  document.getElementById("add-btn").addEventListener("click", () => {
+    addToCart(p.id, q);
+  });
+
+  // Wishlist
+  document.getElementById("fav-btn").addEventListener("click", e => {
+    const a = toggleFav(p.id);
+    e.currentTarget.textContent = a ? "♥ Saved to wishlist" : "♡ Add to wishlist";
+  });
+
+  // Related
+  const related = KQ_PRODUCTS.filter(x => x.category === p.category && x.id !== p.id).slice(0, 4);
+  document.getElementById("related-grid").innerHTML = related.map(productCardHtml).join("");
+
+  applyCurrency();
+</script>
+</body>
+</html>

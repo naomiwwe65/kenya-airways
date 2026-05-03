@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Order confirmed — Kenya Airways Duty-Free</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Roboto+Flex:opsz,wght@8..144,300;8..144,400;8..144,500;8..144,600;8..144,700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/styles.css"/>
+<style>
+  .conf { padding: var(--s-9) 0; }
+  .conf-hero { text-align: center; max-width: 720px; margin: 0 auto; }
+  .conf-hero .check {
+    width: 80px; height: 80px; margin: 0 auto var(--s-5);
+    border-radius: 999px; background: var(--kq-red); color: #fff;
+    display: grid; place-items: center;
+  }
+  .conf-hero h1 { font-size: clamp(40px, 5vw, 72px); line-height: 1; }
+  .conf-hero h1 em { color: var(--kq-red); font-style: italic; font-weight: 300; }
+  .conf-hero .order-id { margin-top: var(--s-5); font-size: var(--fs-xs); letter-spacing: 0.22em; text-transform: uppercase; color: var(--text-mut); }
+  .conf-hero .order-id b { color: var(--text); font-family: var(--font-serif); font-size: var(--fs-xl); letter-spacing: 0.04em; display: block; margin-top: var(--s-2); font-weight: 400; }
+  .conf-hero .lead { color: var(--text-mut); margin-top: var(--s-5); font-size: var(--fs-md); line-height: 1.7; max-width: 56ch; margin-left: auto; margin-right: auto; }
+
+  .ticket {
+    margin: var(--s-7) auto 0;
+    max-width: 720px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    display: grid; grid-template-columns: 1fr auto;
+    position: relative;
+  }
+  .ticket::before, .ticket::after {
+    content: ""; position: absolute; width: 24px; height: 24px;
+    background: var(--bg); border-radius: 999px;
+    top: 50%; transform: translateY(-50%);
+  }
+  .ticket::before { left: -12px; }
+  .ticket::after { right: 144px; }
+  @media (max-width: 560px) { .ticket::after { display: none; } }
+  .ticket .left { padding: var(--s-6); }
+  .ticket .right {
+    border-left: 1px dashed var(--border);
+    padding: var(--s-6);
+    width: 144px; text-align: center;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .ticket .meta { font-size: var(--fs-xs); letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-mut); }
+  .ticket .v { font-family: var(--font-serif); font-size: var(--fs-xl); margin-top: 4px; }
+  .ticket .row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-5); margin-top: var(--s-5); }
+  .ticket .barcode {
+    font-family: var(--font-mono); letter-spacing: -2px; font-size: 14px; line-height: 1;
+    margin-top: var(--s-3); writing-mode: vertical-rl; word-spacing: -4px;
+  }
+  .ticket .right .num { font-family: var(--font-serif); font-style: italic; color: var(--kq-red); font-size: 56px; line-height: 1; }
+  @media (max-width: 560px) { .ticket { grid-template-columns: 1fr; } .ticket .right { border-left: none; border-top: 1px dashed var(--border); width: 100%; } }
+
+  .summary-card {
+    margin: var(--s-7) auto 0;
+    max-width: 720px;
+    border-top: 1px solid var(--border);
+    padding-top: var(--s-5);
+  }
+  .item { display: flex; gap: var(--s-4); padding: var(--s-4) 0; border-bottom: 1px solid var(--border); }
+  .item img { width: 80px; height: 100px; object-fit: cover; background: var(--bg-inset); }
+  .item .info { flex: 1; }
+  .item .info .b { font-size: var(--fs-xs); letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-mut); }
+  .item .info .n { font-family: var(--font-serif); font-size: var(--fs-lg); }
+  .item .info .q { color: var(--text-faint); font-size: var(--fs-xs); }
+  .item .pr { font-family: var(--font-serif); font-size: var(--fs-lg); }
+
+  .actions-row {
+    margin-top: var(--s-7);
+    text-align: center;
+    display: flex; gap: var(--s-3); justify-content: center; flex-wrap: wrap;
+  }
+
+  .next-strip {
+    margin-top: var(--s-9); padding: var(--s-7); background: var(--bg-inset);
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--s-7);
+    max-width: 1080px; margin-left: auto; margin-right: auto;
+  }
+  @media (max-width: 760px) { .next-strip { grid-template-columns: 1fr; } }
+  .next-strip .num { font-family: var(--font-serif); color: var(--kq-red); font-style: italic; font-size: 36px; line-height:1; }
+  .next-strip h4 { font-family: var(--font-serif); font-size: var(--fs-xl); margin-top: var(--s-2); }
+  .next-strip p { color: var(--text-mut); font-size: var(--fs-sm); margin-top: var(--s-2); line-height: 1.6; }
+</style>
+</head>
+<body>
+<div id="kq-header"></div>
+
+<section class="conf">
+  <div class="container" id="conf-root"></div>
+</section>
+
+<div id="kq-footer"></div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+  kqMount();
+  const id = new URLSearchParams(location.search).get("id");
+  const orders = getOrders();
+  const order = orders.find(o => o.id === id) || orders[0];
+  const items = order.items.map(i => ({ ...i, p: KQ_PRODUCTS.find(p => p.id === i.id) })).filter(i => i.p);
+  const taxSaved = Math.round(order.total * 0.16);
+
+  const collectLabel = {
+    inflight: "In-flight delivery",
+    airside:  "JKIA airside pickup",
+    arrival:  "JKIA arrival pickup"
+  }[order.collect || "inflight"];
+
+  document.getElementById("conf-root").innerHTML = `
+    <div class="conf-hero">
+      <div class="check">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 5 5L20 7"/></svg>
+      </div>
+      <span class="eyebrow">Order confirmed</span>
+      <h1 class="mt-4">Bon <em>voyage</em>,<br/>${order.name?.split(" ")[0] || "traveler"}.</h1>
+      <p class="lead">Your duty-free order is confirmed and reserved for ${collectLabel.toLowerCase()}. We've sent a confirmation to your inbox with collection instructions and your boarding-pass-linked receipt.</p>
+      <div class="order-id">Order reference<b>${order.id}</b></div>
+    </div>
+
+    <div class="ticket">
+      <div class="left">
+        <div class="meta">Collection</div>
+        <div class="v">${collectLabel}</div>
+        <div class="row">
+          <div>
+            <div class="meta">Flight</div>
+            <div class="v" style="font-size:var(--fs-md);">${order.flight || "KQ102 LHR-NBO"}</div>
+          </div>
+          <div>
+            <div class="meta">Items</div>
+            <div class="v" style="font-size:var(--fs-md);">${items.reduce((s,i)=>s+i.qty,0)} pieces</div>
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <div class="meta">Subtotal</div>
+            <div class="v" style="font-size:var(--fs-md);"><span data-price="${order.total}">$${order.total}</span></div>
+          </div>
+          <div>
+            <div class="meta">Tax saved</div>
+            <div class="v" style="font-size:var(--fs-md); color: var(--kq-red);">−<span data-price="${taxSaved}">$${taxSaved}</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="right">
+        <div class="meta">Counter</div>
+        <div class="num">A4</div>
+        <div class="meta" style="margin-top: var(--s-3);">Gate area</div>
+        <div class="v" style="font-size: var(--fs-md);">JKIA · T1A</div>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <span class="eyebrow">Your order</span>
+      ${items.map(i => `
+        <div class="item">
+          <img src="${i.p.img}" alt=""/>
+          <div class="info">
+            <div class="b">${i.p.brand}</div>
+            <div class="n">${i.p.name}</div>
+            <div class="q">${i.p.size} · Qty ${i.qty}</div>
+          </div>
+          <div class="pr" data-price="${i.p.price * i.qty}">$${i.p.price * i.qty}</div>
+        </div>
+      `).join("")}
+      <div style="display:flex; justify-content:space-between; padding: var(--s-4) 0; font-family: var(--font-serif); font-size: var(--fs-2xl);">
+        <span>Total</span>
+        <span data-price="${order.total}">$${order.total}</span>
+      </div>
+      <p style="font-size: var(--fs-xs); color: var(--gold); font-style: italic; font-family: var(--font-serif); text-align: right;">tax-free for travelers</p>
+    </div>
+
+    <div class="actions-row">
+      <a href="account.html" class="btn btn-primary">View order history</a>
+      <a href="index.html" class="btn btn-outline">Continue shopping</a>
+    </div>
+
+    <div class="next-strip">
+      <div>
+        <span class="num">01</span>
+        <h4>Confirmation email</h4>
+        <p>Your receipt and collection QR have been sent. Show the QR or your boarding pass at pickup.</p>
+      </div>
+      <div>
+        <span class="num">02</span>
+        <h4>Day of travel</h4>
+        <p>Cabin crew will deliver to your seat after take-off, or visit counter A4 at JKIA airside duty-free.</p>
+      </div>
+      <div>
+        <span class="num">03</span>
+        <h4>Earn miles</h4>
+        <p>Your Flying Blue account will be credited with up to ${(order.total * 5).toLocaleString()} miles within 7 days.</p>
+      </div>
+    </div>
+  `;
+  applyCurrency();
+</script>
+</body>
+</html>

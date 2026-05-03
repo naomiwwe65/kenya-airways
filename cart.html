@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Bag — Kenya Airways Duty-Free</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Roboto+Flex:opsz,wght@8..144,300;8..144,400;8..144,500;8..144,600;8..144,700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/styles.css"/>
+<style>
+  .cart-page { padding: var(--s-7) 0 var(--s-9); }
+  .cart-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: var(--s-8); }
+  @media (max-width: 880px) { .cart-grid { grid-template-columns: 1fr; gap: var(--s-6); } }
+  .cart-head h1 { font-size: clamp(40px, 5vw, 64px); margin-bottom: var(--s-2); }
+  .cart-head h1 em { color: var(--kq-red); font-style: italic; font-weight: 300; }
+  .cart-head .meta { color: var(--text-mut); font-size: var(--fs-xs); letter-spacing: 0.16em; text-transform: uppercase; }
+  .cart-list { margin-top: var(--s-6); border-top: 1px solid var(--border); }
+  .cart-row { display: grid; grid-template-columns: 120px 1fr auto; gap: var(--s-5); padding: var(--s-5) 0; border-bottom: 1px solid var(--border); }
+  .cart-row .imgwrap { aspect-ratio: 4/5; background: var(--bg-inset); overflow: hidden; }
+  .cart-row .imgwrap img { width: 100%; height: 100%; object-fit: cover; }
+  .cart-row .info { display: flex; flex-direction: column; gap: 4px; }
+  .cart-row .brand { font-size: var(--fs-xs); letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-mut); }
+  .cart-row .name { font-family: var(--font-serif); font-size: var(--fs-xl); }
+  .cart-row .size { color: var(--text-faint); font-size: var(--fs-sm); }
+  .cart-row .actions { display: flex; gap: var(--s-4); align-items: center; margin-top: var(--s-2); }
+  .cart-row .remove { background: none; border: none; font-size: var(--fs-xs); letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-mut); border-bottom: 1px solid var(--border); padding: 0 0 2px; cursor: pointer; }
+  .cart-row .remove:hover { color: var(--kq-red); }
+  .cart-row .price { text-align: right; font-family: var(--font-serif); font-size: var(--fs-xl); }
+  .cart-row .tax-line { font-size: var(--fs-xs); color: var(--gold); font-style: italic; font-family: var(--font-serif); margin-top: var(--s-2); }
+  @media (max-width: 560px) { .cart-row { grid-template-columns: 80px 1fr; } .cart-row .price { grid-column: 1/-1; text-align: left; } }
+
+  .summary {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    padding: var(--s-6);
+    position: sticky; top: 100px; align-self: start;
+  }
+  .summary h3 { font-size: var(--fs-xl); margin-bottom: var(--s-5); padding-bottom: var(--s-4); border-bottom: 1px solid var(--border); font-family: var(--font-sans); font-size: var(--fs-xs); letter-spacing: 0.22em; text-transform: uppercase; }
+  .summary .row { display: flex; justify-content: space-between; padding: var(--s-2) 0; font-size: var(--fs-sm); }
+  .summary .row.total { font-family: var(--font-serif); font-size: var(--fs-2xl); padding-top: var(--s-4); margin-top: var(--s-3); border-top: 1px solid var(--border); }
+  .summary .row.savings { color: var(--kq-red); }
+  .summary .row.tax { color: var(--gold); font-style: italic; font-family: var(--font-serif); }
+  .summary .promo { display: flex; gap: var(--s-2); margin: var(--s-5) 0; }
+  .summary .promo input { flex: 1; padding: var(--s-3); border: 1px solid var(--border); background: var(--bg); }
+  .summary .promo button { padding: 0 var(--s-4); background: transparent; border: 1px solid var(--text); font-size: var(--fs-xs); letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; }
+  .summary .pickup-card {
+    margin-top: var(--s-5); padding: var(--s-4);
+    background: var(--bg-inset); border-left: 3px solid var(--kq-red);
+    font-size: var(--fs-xs); color: var(--text-mut); line-height: 1.6;
+  }
+  .summary .pickup-card b { display: block; color: var(--text); font-family: var(--font-serif); font-size: var(--fs-md); font-weight: 400; margin-bottom: 4px; }
+
+  .empty-cart { text-align: center; padding: var(--s-9) 0; }
+  .empty-cart .editorial-num { display: block; margin-bottom: var(--s-4); }
+  .empty-cart h2 { font-size: var(--fs-3xl); margin-bottom: var(--s-3); }
+  .empty-cart p { color: var(--text-mut); margin-bottom: var(--s-6); }
+</style>
+</head>
+<body>
+<div id="kq-header"></div>
+
+<div class="container">
+  <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Bag</span></div>
+</div>
+
+<section class="cart-page">
+  <div class="container">
+    <div id="cart-content"></div>
+  </div>
+</section>
+
+<div id="kq-footer"></div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+  kqMount();
+
+  function render() {
+    const cart = getCart();
+    const root = document.getElementById("cart-content");
+    if (cart.length === 0) {
+      root.innerHTML = `
+        <div class="empty-cart">
+          <span class="editorial-num">00</span>
+          <h2>Your bag is empty</h2>
+          <p>Discover the duty-free edit — perfumes and electronics priced for travelers.</p>
+          <div style="display:flex; gap:12px; justify-content:center;">
+            <a class="btn btn-red" href="perfumes.html">Shop perfumes</a>
+            <a class="btn btn-outline" href="electronics.html">Shop electronics</a>
+          </div>
+        </div>`;
+      return;
+    }
+
+    const items = cart.map(i => ({ ...i, p: KQ_PRODUCTS.find(p => p.id === i.id) })).filter(i => i.p);
+    const subtotal = items.reduce((s, i) => s + i.p.price * i.qty, 0);
+    const wasTotal = items.reduce((s, i) => s + (i.p.was || i.p.price) * i.qty, 0);
+    const savings = wasTotal - subtotal;
+    const taxSaved = Math.round(subtotal * 0.16);
+
+    root.innerHTML = `
+      <div class="cart-grid">
+        <div>
+          <div class="cart-head">
+            <span class="eyebrow">Bag</span>
+            <h1 class="mt-4">Your <em>duty-free</em> selection</h1>
+            <div class="meta mt-4">${cart.reduce((s,i)=>s+i.qty,0)} items · tax-free for travelers</div>
+          </div>
+          <div class="cart-list">
+            ${items.map(i => `
+              <div class="cart-row">
+                <a href="product.html?id=${i.p.id}" class="imgwrap"><img src="${i.p.img}" alt=""/></a>
+                <div class="info">
+                  <span class="brand">${i.p.brand}</span>
+                  <a href="product.html?id=${i.p.id}" class="name">${i.p.name}</a>
+                  <span class="size">${i.p.size}</span>
+                  <div class="actions">
+                    <div class="qty">
+                      <button onclick="setQty('${i.p.id}', ${i.qty - 1}); render();">−</button>
+                      <input value="${i.qty}" readonly/>
+                      <button onclick="setQty('${i.p.id}', ${i.qty + 1}); render();">+</button>
+                    </div>
+                    <button class="remove" onclick="removeFromCart('${i.p.id}'); render();">Remove</button>
+                  </div>
+                  <span class="tax-line">VAT-exempt · 0% duty</span>
+                </div>
+                <div class="price"><span data-price="${i.p.price * i.qty}">$${i.p.price * i.qty}</span></div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <aside class="summary">
+          <h3>Order summary</h3>
+          <div class="row"><span>Subtotal</span><span data-price="${subtotal}">$${subtotal}</span></div>
+          ${savings > 0 ? `<div class="row savings"><span>You save</span><span data-price="${savings}">−$${savings}</span></div>` : ""}
+          <div class="row"><span>Delivery</span><span>Free · in-flight</span></div>
+          <div class="row tax"><span>Tax (waived)</span><span data-price="${taxSaved}">−$${taxSaved}</span></div>
+          <div class="row total"><span>Total</span><span data-price="${subtotal}">$${subtotal}</span></div>
+
+          <div class="promo">
+            <input placeholder="Promo or Flying Blue code" id="promo"/>
+            <button onclick="toast('Code applied — Flying Blue 5% off');">Apply</button>
+          </div>
+
+          <a href="checkout.html" class="btn btn-red btn-block btn-lg">Continue to checkout</a>
+          <a href="perfumes.html" style="display:block; text-align:center; margin-top:var(--s-3); font-size:var(--fs-xs); letter-spacing:0.14em; text-transform:uppercase; color:var(--text-mut);">Continue shopping</a>
+
+          <div class="pickup-card">
+            <b>Tax-free for travelers</b>
+            Collect on board your Kenya Airways flight or at the JKIA airside duty-free pickup desk. Boarding pass required at collection.
+          </div>
+        </aside>
+      </div>
+    `;
+    applyCurrency();
+  }
+  window.render = render;
+  render();
+</script>
+</body>
+</html>

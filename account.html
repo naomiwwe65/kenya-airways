@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>My account — Kenya Airways Duty-Free</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Roboto+Flex:opsz,wght@8..144,300;8..144,400;8..144,500;8..144,600;8..144,700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/styles.css"/>
+<style>
+  .acc { padding: var(--s-7) 0 var(--s-9); }
+  .acc-grid { display: grid; grid-template-columns: 280px 1fr; gap: var(--s-8); }
+  @media (max-width: 880px) { .acc-grid { grid-template-columns: 1fr; } }
+
+  .acc-side { position: sticky; top: 100px; align-self: start; }
+  .acc-side .who { padding: var(--s-5) 0 var(--s-5); border-bottom: 1px solid var(--border); }
+  .acc-side .who .nm { font-family: var(--font-serif); font-size: var(--fs-2xl); }
+  .acc-side .who .em { color: var(--text-mut); font-size: var(--fs-sm); margin-top: 2px; }
+  .acc-side nav { display: flex; flex-direction: column; padding: var(--s-3) 0; gap: 2px; }
+  .acc-side nav a {
+    padding: var(--s-3) 0; font-size: var(--fs-sm); letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--text-mut); border-bottom: 1px solid transparent;
+  }
+  .acc-side nav a.active { color: var(--text); border-bottom-color: var(--kq-red); }
+  .acc-side .miles {
+    margin-top: var(--s-5); padding: var(--s-5);
+    background: var(--ink); color: #fff;
+    border-left: 3px solid var(--kq-red);
+  }
+  .acc-side .miles .lbl { font-size: var(--fs-xs); letter-spacing: 0.18em; text-transform: uppercase; color: #d8cfba; }
+  .acc-side .miles .v { font-family: var(--font-serif); font-size: 36px; margin: 4px 0; }
+  .acc-side .miles a { font-size: var(--fs-xs); letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-soft); border-bottom: 1px solid var(--gold-soft); padding-bottom: 1px; }
+
+  .pane { display: none; }
+  .pane.active { display: block; }
+  .pane h2 { font-size: var(--fs-3xl); margin-bottom: var(--s-2); }
+  .pane h2 em { color: var(--kq-red); font-style: italic; font-weight: 300; }
+  .pane > p.lead { color: var(--text-mut); margin-bottom: var(--s-6); max-width: 50ch; }
+
+  .order-card {
+    border: 1px solid var(--border); padding: var(--s-5);
+    margin-bottom: var(--s-4);
+  }
+  .order-card .head {
+    display: flex; justify-content: space-between; gap: var(--s-4);
+    padding-bottom: var(--s-4); border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .order-card .head .id { font-family: var(--font-serif); font-size: var(--fs-xl); }
+  .order-card .head .meta { font-size: var(--fs-xs); letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-mut); }
+  .order-card .head .status {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px var(--s-3); background: var(--bg-inset); font-size: var(--fs-xs);
+    letter-spacing: 0.14em; text-transform: uppercase;
+  }
+  .order-card .head .status::before { content: ""; width: 6px; height: 6px; border-radius: 999px; background: var(--kq-red); }
+  .order-card .body { display: flex; gap: var(--s-3); padding: var(--s-4) 0; flex-wrap: wrap; }
+  .order-card .body img { width: 64px; height: 80px; object-fit: cover; background: var(--bg-inset); }
+  .order-card .foot { display: flex; justify-content: space-between; align-items: center; padding-top: var(--s-4); border-top: 1px solid var(--border); flex-wrap: wrap; gap: var(--s-3); }
+  .order-card .foot .total { font-family: var(--font-serif); font-size: var(--fs-xl); }
+
+  .wishlist-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-6) var(--s-4); }
+  @media (max-width: 880px) { .wishlist-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 540px) { .wishlist-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div id="kq-header"></div>
+
+<div class="container">
+  <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>My account</span></div>
+</div>
+
+<section class="acc">
+  <div class="container">
+    <div class="acc-grid">
+      <aside class="acc-side">
+        <div class="who" id="who"></div>
+        <nav id="acc-nav">
+          <a href="#orders" class="active" data-pane="orders">Orders</a>
+          <a href="#wishlist" data-pane="wishlist">Wishlist</a>
+          <a href="#flying-blue" data-pane="flying-blue">Flying Blue</a>
+          <a href="#details" data-pane="details">Personal details</a>
+          <a href="#addresses" data-pane="addresses">Addresses</a>
+          <a href="#" id="logout-btn" style="margin-top: var(--s-4); color: var(--kq-red);">Sign out</a>
+        </nav>
+        <div class="miles">
+          <div class="lbl">Flying Blue balance</div>
+          <div class="v">184,200</div>
+          <a href="#flying-blue">Redeem miles →</a>
+        </div>
+      </aside>
+
+      <div>
+        <!-- ORDERS -->
+        <div class="pane active" data-pane="orders">
+          <span class="eyebrow">Account</span>
+          <h2 class="mt-4">Your <em>orders</em></h2>
+          <p class="lead">Tax-free purchases collected in-flight or at JKIA. All orders include your duty-free certificate of authenticity.</p>
+          <div id="orders-list"></div>
+        </div>
+
+        <!-- WISHLIST -->
+        <div class="pane" data-pane="wishlist">
+          <span class="eyebrow">Account</span>
+          <h2 class="mt-4">Your <em>wishlist</em></h2>
+          <p class="lead">Saved for your next journey.</p>
+          <div id="wishlist-grid" class="wishlist-grid"></div>
+          <div id="wishlist-empty" style="display:none; padding: var(--s-9) 0; text-align:center; color: var(--text-mut);">
+            <p>You haven't saved anything yet.</p>
+            <a href="perfumes.html" class="btn btn-outline" style="margin-top: var(--s-4);">Browse perfumes</a>
+          </div>
+        </div>
+
+        <!-- FLYING BLUE -->
+        <div class="pane" data-pane="flying-blue">
+          <span class="eyebrow">Loyalty</span>
+          <h2 class="mt-4">Flying <em>Blue</em></h2>
+          <p class="lead">Earn 5 miles per dollar spent at the duty-free counter. Redeem at any time against your tax-free order.</p>
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap: var(--s-5);">
+            <div style="padding: var(--s-5); border: 1px solid var(--border);">
+              <div class="eyebrow">Tier</div>
+              <div style="font-family: var(--font-serif); font-size: var(--fs-3xl); margin: var(--s-2) 0;">Silver</div>
+              <div style="color: var(--text-mut); font-size: var(--fs-sm);">3,800 XP to Gold</div>
+            </div>
+            <div style="padding: var(--s-5); border: 1px solid var(--border);">
+              <div class="eyebrow">Miles</div>
+              <div style="font-family: var(--font-serif); font-size: var(--fs-3xl); margin: var(--s-2) 0; color: var(--kq-red);">184,200</div>
+              <div style="color: var(--text-mut); font-size: var(--fs-sm);">Worth ~$1,842 in store</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DETAILS -->
+        <div class="pane" data-pane="details">
+          <span class="eyebrow">Account</span>
+          <h2 class="mt-4">Personal <em>details</em></h2>
+          <p class="lead">For your boarding-pass verification at collection.</p>
+          <div class="field-row">
+            <div class="field"><label>First name</label><input id="d-fn"/></div>
+            <div class="field"><label>Last name</label><input id="d-ln"/></div>
+          </div>
+          <div class="field"><label>Email</label><input id="d-em" type="email"/></div>
+          <div class="field"><label>Mobile</label><input value="+254 712 345 678"/></div>
+          <button class="btn btn-red" onclick="toast('Details saved')">Save changes</button>
+        </div>
+
+        <!-- ADDRESSES -->
+        <div class="pane" data-pane="addresses">
+          <span class="eyebrow">Account</span>
+          <h2 class="mt-4">Pickup &amp; <em>billing</em></h2>
+          <p class="lead">Default collection points. Most travelers pick in-flight delivery.</p>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-4);">
+            <div style="padding: var(--s-5); border: 1px solid var(--border);">
+              <div class="eyebrow">Default collection</div>
+              <h4 style="font-family: var(--font-serif); font-size: var(--fs-xl); margin: var(--s-2) 0;">In-flight delivery</h4>
+              <p style="color: var(--text-mut); font-size: var(--fs-sm);">Delivered to your seat by Kenya Airways cabin crew after take-off.</p>
+            </div>
+            <div style="padding: var(--s-5); border: 1px solid var(--border);">
+              <div class="eyebrow">Billing address</div>
+              <h4 style="font-family: var(--font-serif); font-size: var(--fs-xl); margin: var(--s-2) 0;">Nairobi, KE</h4>
+              <p style="color: var(--text-mut); font-size: var(--fs-sm);">Riverside Drive, Westlands<br/>Nairobi 00100, Kenya</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="kq-footer"></div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+  kqMount();
+
+  // User
+  const user = getUser() || { name: "Wanjiku Mwangi", email: "wanjiku.m@example.com" };
+  if (!getUser()) setUser(user);
+  document.getElementById("who").innerHTML = `
+    <div class="eyebrow">Welcome back</div>
+    <div class="nm">${user.name}</div>
+    <div class="em">${user.email}</div>
+  `;
+  if (document.getElementById("d-fn")) {
+    document.getElementById("d-fn").value = user.name.split(" ")[0] || "";
+    document.getElementById("d-ln").value = user.name.split(" ").slice(1).join(" ") || "";
+    document.getElementById("d-em").value = user.email;
+  }
+
+  // Hash routing
+  function showPane(name) {
+    document.querySelectorAll(".pane").forEach(p => p.classList.toggle("active", p.dataset.pane === name));
+    document.querySelectorAll("#acc-nav a").forEach(a => a.classList.toggle("active", a.dataset.pane === name));
+  }
+  document.querySelectorAll("#acc-nav a[data-pane]").forEach(a => {
+    a.addEventListener("click", e => { e.preventDefault(); location.hash = a.dataset.pane; showPane(a.dataset.pane); });
+  });
+  if (location.hash) showPane(location.hash.slice(1));
+
+  // Logout
+  document.getElementById("logout-btn").addEventListener("click", e => { e.preventDefault(); logout(); });
+
+  // Orders
+  const orders = getOrders();
+  document.getElementById("orders-list").innerHTML = orders.length ? orders.map(o => {
+    const items = o.items.map(i => KQ_PRODUCTS.find(p => p.id === i.id)).filter(Boolean);
+    return `
+      <div class="order-card">
+        <div class="head">
+          <div>
+            <div class="id">${o.id}</div>
+            <div class="meta" style="margin-top: 4px;">${o.date} · ${o.flight || "Pre-order"}</div>
+          </div>
+          <span class="status">${o.status}</span>
+        </div>
+        <div class="body">
+          ${items.map(p => `<img src="${p.img}" alt="${p.name}" title="${p.brand} ${p.name}"/>`).join("")}
+          <div style="flex: 1; min-width: 200px;">
+            <div style="font-family: var(--font-serif); font-size: var(--fs-md);">${items.map(p => p.name).join(" · ")}</div>
+            <div style="font-size: var(--fs-xs); color: var(--text-mut); letter-spacing:0.14em; text-transform:uppercase; margin-top: 4px;">${o.items.reduce((s,i)=>s+i.qty,0)} pieces · tax-free</div>
+          </div>
+        </div>
+        <div class="foot">
+          <div class="total" data-price="${o.total}">$${o.total}</div>
+          <div style="display:flex; gap: var(--s-3);">
+            <a href="confirmation.html?id=${o.id}" class="btn btn-sm btn-ghost">View receipt</a>
+            <button class="btn btn-sm btn-outline" onclick="toast('Reorder added to bag')">Reorder</button>
+          </div>
+        </div>
+      </div>`;
+  }).join("") : `<p class="text-mut">No orders yet — <a href="perfumes.html" style="border-bottom:1px solid currentColor;">start shopping</a>.</p>`;
+
+  // Wishlist
+  const favs = getFavs().map(id => KQ_PRODUCTS.find(p => p.id === id)).filter(Boolean);
+  if (favs.length) {
+    document.getElementById("wishlist-grid").innerHTML = favs.map(productCardHtml).join("");
+  } else {
+    document.getElementById("wishlist-grid").style.display = "none";
+    document.getElementById("wishlist-empty").style.display = "block";
+  }
+
+  applyCurrency();
+</script>
+</body>
+</html>

@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Checkout — Kenya Airways Duty-Free</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Roboto+Flex:opsz,wght@8..144,300;8..144,400;8..144,500;8..144,600;8..144,700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/styles.css"/>
+<style>
+  .checkout { padding: var(--s-7) 0 var(--s-9); }
+  .checkout-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--s-8); }
+  @media (max-width: 880px) { .checkout-grid { grid-template-columns: 1fr; } }
+
+  .steps {
+    display: flex; gap: 0; margin-bottom: var(--s-7);
+    border-bottom: 1px solid var(--border);
+  }
+  .step {
+    flex: 1; padding: var(--s-4) 0;
+    text-align: left;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    cursor: default;
+  }
+  .step .num { font-family: var(--font-serif); font-style: italic; color: var(--text-faint); font-size: var(--fs-2xl); margin-right: var(--s-2); }
+  .step .lbl { font-size: var(--fs-xs); letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-mut); }
+  .step.active { border-bottom-color: var(--kq-red); }
+  .step.active .num { color: var(--kq-red); }
+  .step.active .lbl { color: var(--text); }
+  .step.done .num { color: var(--text); }
+  .step.done .lbl { color: var(--text); }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .panel h2 { font-family: var(--font-serif); font-size: var(--fs-3xl); margin-bottom: var(--s-2); }
+  .panel h2 em { color: var(--kq-red); font-style: italic; font-weight: 300; }
+  .panel .lead { color: var(--text-mut); margin-bottom: var(--s-6); max-width: 50ch; }
+
+  .pick-card {
+    border: 1px solid var(--border);
+    padding: var(--s-5);
+    cursor: pointer;
+    transition: all var(--dur-fast);
+    margin-bottom: var(--s-3);
+    display: flex; gap: var(--s-4); align-items: flex-start;
+  }
+  .pick-card:hover { border-color: var(--text); }
+  .pick-card.active { border-color: var(--kq-red); border-width: 2px; padding: calc(var(--s-5) - 1px); }
+  .pick-card .radio {
+    width: 18px; height: 18px; border-radius: 999px; border: 1px solid var(--border);
+    margin-top: 2px; flex-shrink: 0; position: relative;
+  }
+  .pick-card.active .radio { border-color: var(--kq-red); }
+  .pick-card.active .radio::after { content: ""; position: absolute; inset: 3px; background: var(--kq-red); border-radius: 999px; }
+  .pick-card .body { flex: 1; }
+  .pick-card .body .h { font-family: var(--font-serif); font-size: var(--fs-lg); margin-bottom: 4px; }
+  .pick-card .body .d { color: var(--text-mut); font-size: var(--fs-sm); line-height: 1.55; }
+  .pick-card .price { font-family: var(--font-serif); font-size: var(--fs-md); color: var(--text-mut); }
+
+  .summary {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    padding: var(--s-6);
+    position: sticky; top: 100px; align-self: start;
+  }
+  .summary h3 { font-family: var(--font-sans); font-size: var(--fs-xs); letter-spacing: 0.22em; text-transform: uppercase; padding-bottom: var(--s-4); border-bottom: 1px solid var(--border); margin-bottom: var(--s-4); }
+  .summary .item { display: flex; gap: var(--s-3); padding: var(--s-3) 0; border-bottom: 1px solid var(--border); }
+  .summary .item img { width: 56px; height: 70px; object-fit: cover; background: var(--bg-inset); }
+  .summary .item .info { flex: 1; font-size: var(--fs-sm); }
+  .summary .item .info .b { font-size: var(--fs-xs); letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-mut); }
+  .summary .item .info .n { font-family: var(--font-serif); }
+  .summary .item .info .q { color: var(--text-faint); font-size: var(--fs-xs); }
+  .summary .item .pr { font-family: var(--font-serif); }
+  .summary .row { display: flex; justify-content: space-between; padding: var(--s-2) 0; font-size: var(--fs-sm); }
+  .summary .row.total { font-family: var(--font-serif); font-size: var(--fs-xl); padding-top: var(--s-4); margin-top: var(--s-3); border-top: 1px solid var(--border); }
+  .summary .row.tax { color: var(--gold); font-style: italic; font-family: var(--font-serif); }
+
+  .form-actions { display: flex; gap: var(--s-3); margin-top: var(--s-7); justify-content: space-between; }
+  .ccrow { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--s-4); }
+  @media (max-width: 560px) { .ccrow { grid-template-columns: 1fr; } }
+
+  .pay-tabs { display: flex; gap: var(--s-2); margin-bottom: var(--s-5); }
+  .pay-tabs button {
+    flex: 1; padding: var(--s-4); border: 1px solid var(--border);
+    background: transparent; cursor: pointer; font-size: var(--fs-xs); letter-spacing: 0.14em; text-transform: uppercase;
+    transition: all var(--dur-fast);
+  }
+  .pay-tabs button.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  .pay-panel { display: none; }
+  .pay-panel.active { display: block; }
+</style>
+</head>
+<body>
+<div id="kq-header"></div>
+
+<div class="container">
+  <div class="breadcrumb"><a href="cart.html">Bag</a> <span>/</span> <span>Checkout</span></div>
+</div>
+
+<section class="checkout">
+  <div class="container">
+    <div class="checkout-grid">
+      <div>
+        <div class="steps" id="steps">
+          <div class="step active" data-step="1"><span class="num">01</span><span class="lbl">Travel &amp; collection</span></div>
+          <div class="step" data-step="2"><span class="num">02</span><span class="lbl">Details</span></div>
+          <div class="step" data-step="3"><span class="num">03</span><span class="lbl">Payment</span></div>
+        </div>
+
+        <!-- STEP 1 -->
+        <div class="panel active" data-panel="1">
+          <h2>Where shall we <em>deliver</em>?</h2>
+          <p class="lead">Choose how you'd like to collect your duty-free order. Both options are tax-exempt for travelers.</p>
+
+          <div class="pick-card active" data-collect="inflight">
+            <div class="radio"></div>
+            <div class="body">
+              <div class="h">In-flight delivery</div>
+              <div class="d">Cabin crew will deliver to your seat after take-off. Order must be placed at least 24 hours before departure.</div>
+            </div>
+            <div class="price">Free</div>
+          </div>
+          <div class="pick-card" data-collect="airside">
+            <div class="radio"></div>
+            <div class="body">
+              <div class="h">JKIA airside pickup</div>
+              <div class="d">Collect at the Kenya Airways Duty-Free desk after security at Jomo Kenyatta International. Open 04:30–23:30 daily.</div>
+            </div>
+            <div class="price">Free</div>
+          </div>
+          <div class="pick-card" data-collect="arrival">
+            <div class="radio"></div>
+            <div class="body">
+              <div class="h">Arrival pickup at JKIA</div>
+              <div class="d">Collect on landing back in Nairobi — convenient for return travelers. Held for 48 hours.</div>
+            </div>
+            <div class="price">Free</div>
+          </div>
+
+          <div class="kq-line" style="margin-top: var(--s-7);"></div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="flight">Flight number</label>
+              <input id="flight" placeholder="KQ102" value="KQ102"/>
+            </div>
+            <div class="field">
+              <label for="date">Departure date</label>
+              <input id="date" type="date" value="2026-05-15"/>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <a href="cart.html" class="btn btn-ghost">← Back to bag</a>
+            <button class="btn btn-red" onclick="goStep(2)">Continue to details</button>
+          </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="panel" data-panel="2">
+          <h2>Your <em>details</em></h2>
+          <p class="lead">For your boarding-pass verification at collection.</p>
+
+          <div class="field-row">
+            <div class="field"><label>First name</label><input id="fn" required value="Wanjiku"/></div>
+            <div class="field"><label>Last name</label><input id="ln" required value="Mwangi"/></div>
+          </div>
+          <div class="field"><label>Email</label><input id="em" type="email" required value="wanjiku.m@example.com"/></div>
+          <div class="field-row">
+            <div class="field"><label>Mobile</label><input id="ph" required value="+254 712 345 678"/></div>
+            <div class="field"><label>Flying Blue # (optional)</label><input id="fb" placeholder="123 456 789"/></div>
+          </div>
+          <div class="field"><label>Passport / ID number</label><input id="pp" required value="KQ7129387"/></div>
+          <div class="field-row">
+            <div class="field"><label>Country of residence</label>
+              <select id="cn">
+                <option>Kenya</option><option>United Kingdom</option><option>United States</option>
+                <option>France</option><option>South Africa</option><option>UAE</option>
+              </select>
+            </div>
+            <div class="field"><label>City</label><input id="ct" value="Nairobi"/></div>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn-ghost" onclick="goStep(1)">← Back</button>
+            <button class="btn btn-red" onclick="validateStep2()">Continue to payment</button>
+          </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="panel" data-panel="3">
+          <h2>Secure <em>payment</em></h2>
+          <p class="lead">Tax-free total — no VAT or duty applied at checkout.</p>
+
+          <div class="pay-tabs">
+            <button class="active" data-pay="card">Card</button>
+            <button data-pay="mpesa">M-Pesa</button>
+            <button data-pay="miles">Flying Blue miles</button>
+          </div>
+
+          <div class="pay-panel active" data-pp="card">
+            <div class="field"><label>Cardholder name</label><input id="ch" value="Wanjiku Mwangi"/></div>
+            <div class="field"><label>Card number</label><input id="cc" value="4242 4242 4242 4242" maxlength="19"/></div>
+            <div class="ccrow">
+              <div class="field"><label>Expiry</label><input id="ex" placeholder="MM / YY" value="04 / 28"/></div>
+              <div class="field"><label>CVV</label><input id="cv" value="123" maxlength="4"/></div>
+              <div class="field"><label>Postal code</label><input id="pc" value="00100"/></div>
+            </div>
+          </div>
+
+          <div class="pay-panel" data-pp="mpesa">
+            <div class="field"><label>M-Pesa registered number</label><input value="+254 712 345 678"/></div>
+            <p class="text-mut" style="font-size:var(--fs-sm);">A payment prompt will be sent to your phone. Approve within 60 seconds.</p>
+          </div>
+
+          <div class="pay-panel" data-pp="miles">
+            <div class="field"><label>Flying Blue number</label><input value="123 456 789"/></div>
+            <p class="text-mut" style="font-size:var(--fs-sm);">Your balance: <b>184,200 miles</b>. This order will deduct approximately <b id="miles-cost">—</b> miles.</p>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn-ghost" onclick="goStep(2)">← Back</button>
+            <button class="btn btn-red btn-lg" onclick="placeOrder()">Place tax-free order</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="summary" id="summary"></aside>
+    </div>
+  </div>
+</section>
+
+<div id="kq-footer"></div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+  kqMount();
+
+  // Redirect if cart empty
+  if (getCart().length === 0) location.href = "cart.html";
+
+  // Step nav
+  function goStep(n) {
+    document.querySelectorAll(".step").forEach(s => {
+      const sn = parseInt(s.dataset.step, 10);
+      s.classList.toggle("active", sn === n);
+      s.classList.toggle("done", sn < n);
+    });
+    document.querySelectorAll(".panel").forEach(p => {
+      p.classList.toggle("active", parseInt(p.dataset.panel, 10) === n);
+    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  window.goStep = goStep;
+
+  // Collection picker
+  document.querySelectorAll(".pick-card").forEach(c => {
+    c.addEventListener("click", () => {
+      document.querySelectorAll(".pick-card").forEach(x => x.classList.remove("active"));
+      c.classList.add("active");
+    });
+  });
+
+  // Validate step 2
+  function validateStep2() {
+    const required = ["fn","ln","em","ph","pp"];
+    let ok = true;
+    required.forEach(id => {
+      const el = document.getElementById(id);
+      const f = el.closest(".field");
+      const valid = el.value.trim().length > 1 && (id !== "em" || /\S+@\S+\.\S+/.test(el.value));
+      f.classList.toggle("error", !valid);
+      // remove old err
+      f.querySelector(".err")?.remove();
+      if (!valid) {
+        const e = document.createElement("span"); e.className = "err"; e.textContent = "Required";
+        f.appendChild(e); ok = false;
+      }
+    });
+    if (ok) goStep(3);
+  }
+  window.validateStep2 = validateStep2;
+
+  // Pay tabs
+  document.querySelectorAll(".pay-tabs button").forEach(b => {
+    b.addEventListener("click", () => {
+      document.querySelectorAll(".pay-tabs button").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      document.querySelectorAll(".pay-panel").forEach(p => p.classList.toggle("active", p.dataset.pp === b.dataset.pay));
+    });
+  });
+
+  // Card formatting
+  document.getElementById("cc")?.addEventListener("input", e => {
+    e.target.value = e.target.value.replace(/\D/g, "").replace(/(.{4})/g, "$1 ").trim().slice(0, 19);
+  });
+
+  // Place order
+  function placeOrder() {
+    const items = getCart();
+    const total = cartSubtotalUSD();
+    const order = {
+      id: "KQ-DF-" + Math.floor(Math.random() * 9000 + 1000),
+      date: new Date().toISOString().slice(0, 10),
+      status: "Confirmed",
+      items, total,
+      flight: document.getElementById("flight").value + " · " + document.getElementById("date").value,
+      collect: document.querySelector(".pick-card.active")?.dataset.collect || "inflight",
+      name: document.getElementById("fn").value + " " + document.getElementById("ln").value
+    };
+    const orders = getOrders();
+    orders.unshift(order);
+    kqSet(KQ_KEYS.orders, orders);
+    setUser({ name: order.name, email: document.getElementById("em").value });
+    setCart([]);
+    location.href = "confirmation.html?id=" + order.id;
+  }
+  window.placeOrder = placeOrder;
+
+  // Render summary
+  function renderSummary() {
+    const items = getCart().map(i => ({ ...i, p: KQ_PRODUCTS.find(p => p.id === i.id) })).filter(i => i.p);
+    const subtotal = items.reduce((s, i) => s + i.p.price * i.qty, 0);
+    const taxSaved = Math.round(subtotal * 0.16);
+    document.getElementById("summary").innerHTML = `
+      <h3>Order summary</h3>
+      ${items.map(i => `
+        <div class="item">
+          <img src="${i.p.img}" alt=""/>
+          <div class="info">
+            <div class="b">${i.p.brand}</div>
+            <div class="n">${i.p.name}</div>
+            <div class="q">${i.p.size} · Qty ${i.qty}</div>
+          </div>
+          <div class="pr" data-price="${i.p.price * i.qty}">$${i.p.price * i.qty}</div>
+        </div>
+      `).join("")}
+      <div style="margin-top: var(--s-4);">
+        <div class="row"><span>Subtotal</span><span data-price="${subtotal}">$${subtotal}</span></div>
+        <div class="row"><span>Delivery</span><span>Free</span></div>
+        <div class="row tax"><span>Tax (waived)</span><span data-price="${taxSaved}">−$${taxSaved}</span></div>
+        <div class="row total"><span>Total</span><span data-price="${subtotal}">$${subtotal}</span></div>
+      </div>
+      <p class="text-mut" style="font-size:var(--fs-xs); margin-top:var(--s-4); letter-spacing:0.14em; text-transform:uppercase;">Tax-free for travelers · 0% VAT · 0% duty</p>
+    `;
+    const ml = document.getElementById("miles-cost");
+    if (ml) ml.textContent = (subtotal * 100).toLocaleString();
+    applyCurrency();
+  }
+  renderSummary();
+</script>
+</body>
+</html>
